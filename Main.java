@@ -206,7 +206,7 @@ public class Main {
             default:
                 return 0.0;
         }
-    }
+    }       
 
     static String especialidad() {
         String esp = "";
@@ -421,8 +421,9 @@ public class Main {
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
-        print(" 1     Pizza Grande Pepperoni    $180.00");
-        print("" + cantidadBebida + "    Refr. " + saborBebida + " " + tamanioBebida + "       $" + precioBebida * cantidadBebida);
+        print(cantidadpizza + "   " + pizza + " " + tamaniopizza + ", " + especi + "   $" + subtotalPizzas);
+        print("" + cantidadBebida + "    Refr. " + saborBebida + " " + tamanioBebida + "       $"
+                + precioBebida * cantidadBebida);
         print(" 1     Complemento: " + complemento + " " + "   $" + precioComplemento);
         print("=========================================");
         print("SUBTOTAL:                         $250.50");
