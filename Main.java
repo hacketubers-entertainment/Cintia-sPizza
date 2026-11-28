@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
+    static double subtotal = 0.0;
 
     public static void main(String[] args) {
         mostrarMenu();
@@ -32,8 +33,7 @@ public class Main {
         double precioComplemento = obtenerPrecioComplemento(complementos);
         double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
-        double subtotal = calcularSubtotal(cantidadBebidas, precioBebida, precioComplemento, subtotalPizzas * factorDescuento);
-        double total = calcularTotal(subtotal);
+        double total = calcularTotal();
 
         String metodoPago = elegirMetodoPago();
         double pago = realizarPago(total);
@@ -45,7 +45,6 @@ public class Main {
                 cantidadPizza,
                 tamaniopizza,
                 especi,
-                subtotal,
                 precioTamanioPizza,
                 precioEsp,
                 sabor,
@@ -503,11 +502,7 @@ public class Main {
         return promocion;
     }
 
-    static double calcularSubtotal(double cantidadBebida, double precioBebida, double precioComplemento, double subtotalPizzas) {
-        return subtotalPizzas + (cantidadBebida * precioBebida) + precioComplemento;
-    }
-
-    static double calcularTotal(double subtotal) {
+    static double calcularTotal() {
         double iva = subtotal * 0.16;
         return subtotal + iva;
     }
@@ -546,7 +541,6 @@ public class Main {
             int cantidadpizza,
             String tamaniopizza,
             String especi,
-            double subtotal,
             double precioTamanioPizza,
             double precioEsp,
             String saborBebida,
@@ -593,7 +587,3 @@ public class Main {
         System.out.println(texto);
     }
 }
-
-// ticket(nombreCliente, tipoPedido, diaSemana, pizza, tamaniopizza, especi,
-// precioTamanioPizza, precioEsp, sabor, tamanio, complementos,
-// precioBebida, precioComplemento);
