@@ -84,10 +84,9 @@ public class Main {
                 print("===================================================");
                 print("                PROMOCIONES Y DESCUENTOS           ");
                 print("===================================================");
-                print("Combo Lunes: 30% de Descuento en Pizzas.");
-                print("Combo Miercoles: 50% de Descuento en Pizzas.");
-                print("Combo Sabado y Domingo: 10% de Descuento en Pizzas.");
-                print("");
+                print(promocion("Lunes"));
+                print(promocion("Miercoles"));
+                print(promocion("Sabado"));
                 print("");
                 break;
             default:
