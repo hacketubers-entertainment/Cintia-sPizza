@@ -25,7 +25,7 @@ public class Main {
         String tamanio = tamanioBebida();
 
         String complementos = complementos();
-
+        int[] fecha = fecha();
         String diaSemana = diaSemana();
 
         double precioBebida = obtenerPrecioBebida(tamanio);
@@ -52,6 +52,7 @@ public class Main {
                 tamanio,
                 cantidadBebidas,
                 complementos,
+                fecha,
                 diaSemana,
                 precioBebida,
                 precioComplemento,
@@ -276,6 +277,29 @@ public class Main {
         print("[6]: Sabado");
         print("[7]: Domingo");
         print("Ingrese el dia de la semana de 1-7");
+    }
+
+    static int[] fecha(){
+        int[] fecha = {0, 0, 0};
+        for(int i = 0; i < 3; i++){
+            switch (i) {
+                case 0:
+                    print("Escribe el numero de dia DD/: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                case 1:
+                    print("Escribe el numero de mes " + fecha[0] + "/MM/: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                case 2:
+                    print("Escribe el año " + fecha[0] + "/" + fecha[1] + "/AAAA: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                default:
+                    break;
+            }
+        }
+        return fecha;
     }
 
     static String diaSemana() {
@@ -530,6 +554,7 @@ public class Main {
             String tamanioBebida,
             int cantidadBebida,
             String complemento,
+            int[] fecha,
             String diaSemana,
             double precioBebida,
             double precioComplemento,
@@ -545,7 +570,7 @@ public class Main {
         print("Cliente: " + nombreCliente);
         print("Tipo: " + tipoPedido);
         print("Dia: " + diaSemana + " " + promocion(diaSemana));
-        print("Fecha: 28/09/2026");
+        print("Fecha: " + fecha[0] + "/" + fecha[1] + "/" + fecha[2]);
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
