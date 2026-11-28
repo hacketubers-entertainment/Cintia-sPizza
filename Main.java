@@ -266,20 +266,24 @@ public class Main {
         }
     }
 
+    static void mostrarSubmenuDiaSemana(){
+        print("Dia de la semana: ");
+        print("[1]: Lunes");
+        print("[2]: Martes");
+        print("[3]: Miercoles");
+        print("[4]: Jueves");
+        print("[5]: Viernes");
+        print("[6]: Sabado");
+        print("[7]: Domingo");
+        print("Ingrese el dia de la semana de 1-7");
+    }
+
     static String diaSemana() {
         String diaSemana = "";
         int opcion;
         boolean invalido = true;
         do {
-            print("Dia de la semana: ");
-            print("[1]: Lunes");
-            print("[2]: Martes");
-            print("[3]: Miercoles");
-            print("[4]: Jueves");
-            print("[5]: Viernes");
-            print("[6]: Sabado");
-            print("[7]: Domingo");
-            print("Ingrese el dia de la semana de 1-7");
+            mostrarSubmenuDiaSemana();
             opcion = sc.nextInt();
             sc.nextLine();
             switch (opcion) {
