@@ -65,32 +65,18 @@ public class Main {
 
     static void mostrarMenu() {
         print("===================================================");
-        print("             CINTIAS'S PIZZA              ");
-        print("===================================================");
-        print("Seleccione una opcion:");
-        print("[D] Mostrar Descuentos y Promociones ");
-        print("[CUALQUIER LETRA] Registrar Pedido");
+        print("                 CINTIAS'S PIZZA              ");
         print("===================================================");
         mostrarPromociones();
     }
 
     static void mostrarPromociones(){
-        print("Seleccione una opcion: ");
-        String opcion = sc.nextLine();
-        switch (opcion) {
-            case "D":
-            case "d":
-                print("===================================================");
-                print("                PROMOCIONES Y DESCUENTOS           ");
-                print("===================================================");
-                print(promocion("Lunes"));
-                print(promocion("Miercoles"));
-                print(promocion("Sabado"));
-                print("");
-                break;
-            default:
-                break;
-        }
+        print("              PROMOCIONES Y DESCUENTOS           ");
+        print("===================================================");
+        print(promocion("Lunes"));
+        print(promocion("Miercoles"));
+        print(promocion("Sabado"));
+        print("");
     }
 
     static String tipoPedido() {
