@@ -586,4 +586,8 @@ public class Main {
     static void print(String texto) {
         System.out.println(texto);
     }
+
+    static double convertirDouble(String string){ 
+        return Double.parseDouble(string);
+    }
 }
