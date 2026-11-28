@@ -71,6 +71,10 @@ public class Main {
         print("[D] Mostrar Descuentos y Promociones ");
         print("[CUALQUIER LETRA] Registrar Pedido");
         print("===================================================");
+        mostrarPromociones();
+    }
+
+    static void mostrarPromociones(){
         print("Seleccione una opcion: ");
         String opcion = sc.nextLine();
         switch (opcion) {
