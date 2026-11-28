@@ -17,7 +17,7 @@ public class Main {
         String especi = especialidad();
         double precioTamanioPizza = obtenerPreciotamanio(tamaniopizza);
         double precioEsp = obtenerPrecioEspecialidad(especi);
-        double subtotalPizzas = calcularSubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
+        double subtotalPizzas = SubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
 
         // Llamadas de las BEBIDAS
         int cantidadBebidas = cantidadBebidas();
@@ -122,10 +122,12 @@ public class Main {
         return cantidad;
     }
 
-    static double calcularSubtotalPizzas(double precioTamanio, double precioEsp, int cantidadpizza) {
+    static double SubtotalPizzas(double precioTamanio, double precioEsp, int cantidadpizza) {
         double precioUnaPizza = precioTamanio + precioEsp;
         return precioUnaPizza * cantidadpizza;
     }
+
+
 
     static void mostrarMenuPizzas() {
         print("Elije el numero de la pizza: ");
