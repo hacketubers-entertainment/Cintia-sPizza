@@ -216,36 +216,38 @@ public class Main {
         }
     }
 
-    static String especialidad() {
-        String esp = "";
-        boolean invalido;
-        do {
-            invalido = false;
-            print("Selecciona la especialidad: ");
-            print("1. Orilla rellena de queso ($30)");
-            print("2. Extra queso ($25)");
-            print("3. Sin especialidad ($0)");
-            int opcionEsp = sc.nextInt();
-            sc.nextLine();
+static void mostrarMenuEspecialidades() {
+    print("Selecciona la especialidad: ");
+    print("1. Orilla rellena de queso ($30)");
+    print("2. Extra queso ($25)");
+    print("3. Sin especialidad ($0)");
+}
 
-            switch (opcionEsp) {
-                case 1:
-                    esp = "Orilla rellena de queso";
-                    break;
-                case 2:
-                    esp = "Extra queso";
-                    break;
-                case 3:
-                    esp = "Sin especialidad";
-                    break;
-                default:
-                    print("Opcion invalida, intenta de nuevo");
-                    invalido = true;
-            }
-        } while (invalido);
-
-        return esp;
+static String obtenerNombreEspecialidad(int opcion) {
+    switch (opcion) {
+        case 1:
+            return "Orilla rellena de queso";
+        case 2:
+            return "Extra queso";
+        case 3:
+            return "Sin especialidad";
+        default:
+            return "";
     }
+}
+
+static String especialidad() {
+    while (true) {
+        mostrarMenuEspecialidades();
+        int opcion = sc.nextInt();
+        sc.nextLine();
+        String esp = obtenerNombreEspecialidad(opcion);
+        if (esp.equals("") == false) {
+            return esp;
+        }
+        print("Opcion invalida, intenta de nuevo");
+    }
+}
 
     static double obtenerPrecioEspecialidad(String esp) {
         switch (esp) {
