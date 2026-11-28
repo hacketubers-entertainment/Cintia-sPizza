@@ -6,8 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
         mostrarMenu();
-        print("Ingresa el nombre del cliente: ");
-        String nombreCliente = sc.nextLine();
+        String nombreCliente = registrarCliente();
 
         String tipoPedido = tipoPedido();
 
@@ -77,6 +76,15 @@ public class Main {
         print(promocion("Miercoles"));
         print(promocion("Sabado"));
         print("");
+    }
+
+    static String registrarCliente(){
+        String nombreCliente = "";
+        while (nombreCliente.length() < 3) {
+            print("Ingresa el nombre del cliente: ");
+            nombreCliente = sc.nextLine();
+        }
+        return nombreCliente;
     }
 
     static String tipoPedido() {
