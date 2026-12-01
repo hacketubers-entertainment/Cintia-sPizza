@@ -463,6 +463,26 @@ static String especialidad() {
             double descuento,
             String elegirMetodoPago) {
 
+/*             String metodopago = "";
+
+            if (elegirMetodoPago.equals("Efectivo")) {
+            metodopago = "Pagó con: Efectivo:           $500.00 \n"
+             + "Cambio:                       $296.59";
+        } else {
+            metodopago ="Pagó con Tarjeta:             $203.41";
+        }
+
+            String recibo = "===============\n"
+                + "cinthias pizza\n"
+                + "ticket de compra\n"
+                + "---------------\n"
+                + "cliente " + nombreCliente
+                + metodopago;
+
+            print (recibo);
+            return recibo; */
+
+
         print("=========================================");
         print("             CINTHIA'S PIZZA             ");
         print("            TICKET DE COMPRA             ");
