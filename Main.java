@@ -4,9 +4,9 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+        mostrarMenu();
         print("Ingresa el nombre del cliente: ");
         String nombreCliente = sc.nextLine();
-        mostrarMenu();
 
         String tipoPedido = tipoPedido();
 
@@ -25,16 +25,19 @@ public class Main {
         String tamanio = tamanioBebida();
 
         String complementos = complementos();
+        int[] fecha = fecha();
+        String diaSemana = diaSemana();
 
         double precioBebida = obtenerPrecioBebida(tamanio);
         double precioComplemento = obtenerPrecioComplemento(complementos);
-        double factorDescuento = calcularDescuento();
+        double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
         double subtotal = calcularSubtotal(cantidadBebidas, precioBebida, precioComplemento,
                 subtotalPizzas * factorDescuento);
         double total = calcularTotal(subtotal);
 
         String metodoPago = elegirMetodoPago();
+        double pago = realizarPago(total);
 
         mostrarTicket(
                 nombreCliente,
@@ -50,11 +53,14 @@ public class Main {
                 tamanio,
                 cantidadBebidas,
                 complementos,
+                fecha,
+                diaSemana,
                 precioBebida,
                 precioComplemento,
                 total,
                 descuento,
-                metodoPago);
+                metodoPago,
+                pago);
 
         sc.close();
     }
@@ -63,10 +69,14 @@ public class Main {
         print("===================================================");
         print("             CINTIAS'S PIZZA              ");
         print("===================================================");
-        print("Seleccione una opción:");
-        print("[D] Descuentos y Promociones ");
+        print("Seleccione una opcion:");
+        print("[D] Mostrar Descuentos y Promociones ");
         print("[CUALQUIER LETRA] Registrar Pedido");
         print("===================================================");
+        mostrarPromociones();
+    }
+
+    static void mostrarPromociones(){
         print("Seleccione una opcion: ");
         String opcion = sc.nextLine();
         switch (opcion) {
@@ -75,8 +85,9 @@ public class Main {
                 print("===================================================");
                 print("                PROMOCIONES Y DESCUENTOS           ");
                 print("===================================================");
-                print("Combo Lunes: 30% de Descuento en Pizzas.");
-                print("");
+                print(promocion("Lunes"));
+                print(promocion("Miercoles"));
+                print(promocion("Sabado"));
                 print("");
                 break;
             default:
@@ -260,22 +271,68 @@ static String especialidad() {
         }
     }
 
-    static int diaSemana() {
-        int diaSemana;
-        boolean invalido = false;
+    static void mostrarSubmenuDiaSemana(){
+        print("Dia de la semana: ");
+        print("[1]: Lunes");
+        print("[2]: Martes");
+        print("[3]: Miercoles");
+        print("[4]: Jueves");
+        print("[5]: Viernes");
+        print("[6]: Sabado");
+        print("[7]: Domingo");
+        print("Ingrese el dia de la semana de 1-7");
+    }
+
+    static int[] fecha(){
+        int[] fecha = {0, 0, 0};
+        for(int i = 0; i < 3; i++){
+            switch (i) {
+                case 0:
+                    print("Escribe el numero de dia DD/: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                case 1:
+                    print("Escribe el numero de mes " + fecha[0] + "/MM/: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                case 2:
+                    print("Escribe el año " + fecha[0] + "/" + fecha[1] + "/AAAA: ");
+                    fecha[i] = sc.nextInt();
+                    break;
+                default:
+                    break;
+            }
+        }
+        return fecha;
+    }
+
+    static String diaSemana() {
+        String diaSemana = "";
+        int opcion;
+        boolean invalido = true;
         do {
-            print("Dia de la semana: ");
-            print("[1]: Lunes");
-            print("[2]: Martes");
-            print("[3]: Miercoles");
-            print("[4]: Jueves");
-            print("[5]: Viernes");
-            print("[6]: Sabado");
-            print("[7]: Domingo");
-            print("Ingrese el dia de la semana de 1-7");
-            diaSemana = sc.nextInt();
+            mostrarSubmenuDiaSemana();
+            opcion = sc.nextInt();
             sc.nextLine();
-            invalido = (diaSemana > 0 || diaSemana < 8) ? false : true;
+            switch (opcion) {
+                case 1:
+                    return diaSemana = "Lunes";
+                case 2:
+                    return diaSemana = "Martes";
+                case 3:
+                    return diaSemana = "Miercoles";
+                case 4:
+                    return diaSemana = "Jueves";
+                case 5:
+                    return diaSemana = "Viernes";
+                case 6:
+                    return diaSemana = "Sabado";
+                case 7:
+                    return diaSemana = "Domingo";
+                default:
+                    print("Dia invalido. Ingrese nuevamente");
+                    break;
+            }
         } while (invalido);
         return diaSemana;
     }
@@ -285,14 +342,14 @@ static String especialidad() {
         int cantidad = 0;
         boolean invalido = false;
 
-        do {
-            print("¿Cuántas bebidas vas a querer?");
+        do{
+            print("¿Cuantas bebidas vas a querer?");
             cantidad = sc.nextInt();
             sc.nextLine();
 
             if (cantidad <= 0) {
-                print("Seleccione una cantidad válida");
-                invalido = true;
+                print("Seleccione una cantidad valida");
+                invalido = true;    
             } else {
                 invalido = false;
             }
@@ -307,7 +364,7 @@ static String especialidad() {
             print("[P]: Pepsi");
             print("[M]: Mundet");
             print("[S]: Squirt");
-            print("Opción: ");
+            print("Opcion: ");
             String saborBebida = sc.nextLine();
             switch (saborBebida.toUpperCase()) {
                 case "C":
@@ -319,8 +376,8 @@ static String especialidad() {
                 case "S":
                     return saborBebida = "Squirt";
                 default:
-                    print("Seleccionaste una opción inválida");
-            }
+                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");    
+            } 
         } while (true);
     }
 
@@ -330,7 +387,7 @@ static String especialidad() {
             print("[C]: Chico ----> $16");
             print("[M]: Mediano ----> $20");
             print("[G]: Grande ----> $25");
-            print("Opción: ");
+            print("Opcion: ");
             String tamanioBebida = sc.nextLine();
             switch (tamanioBebida.toUpperCase()) {
                 case "C":
@@ -340,7 +397,7 @@ static String especialidad() {
                 case "G":
                     return "Grande";
                 default:
-                    print("Seleccionaste una opción inválida");
+                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");           
             }
         } while (true);
     }
@@ -360,11 +417,11 @@ static String especialidad() {
 
     static String complementos() {
         do {
-            print("Selecciona algún complemento:");
+            print("Selecciona algun complemento: ");
             print("[S]: Salsas ----> $20");
             print("[P]: Pan con ajo ----> $50");
             print("[F]: Papas a la francesa ----> $75");
-            print("Opción: ");
+            print("Opcion: ");
             String elegirComplemento = sc.nextLine();
 
             switch (elegirComplemento.toUpperCase()) {
@@ -375,7 +432,7 @@ static String especialidad() {
                 case "F":
                     return "Papas a la francesa";
                 default:
-                    print("Seleccionaste una opción inválida");
+                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
             }
         } while (true);
     }
@@ -394,12 +451,12 @@ static String especialidad() {
         }
     }
 
-    static String elegirMetodoPago() {
+    static String elegirMetodoPago(){
         while (true) {
-            print("Método de pago:");
+            print("Metodo de pago:");
             print("[E]: Efectivo");
             print("[T]: Tarjeta");
-            print("Opción: ");
+            print("Opcion: ");
             String metodoDePago = sc.nextLine();
 
             switch (metodoDePago.toUpperCase()) {
@@ -408,23 +465,23 @@ static String especialidad() {
                 case "T":
                     return "Tarjeta";
                 default:
-                    print("Seleccionaste un método de pago inválido");
+                    print("Seleccionaste un metodo de pago invalido. Intentalo de nuevo ");        
             }
         }
     }
 
-    static double calcularDescuento() {
+    static double calcularDescuento(String diaSemana){
         double descuento = 1.0;
-        int diaSemana = diaSemana();
         switch (diaSemana) {
-            case 1:
+            case "Lunes":
                 descuento = 0.7;
                 break;
-            case 3:
+            case "Miercoles":
                 descuento = 0.5;
                 break;
-            case 6:
-            case 7:
+            case "Sabado": 
+                descuento = 0.7;
+            case "Domingo":
                 descuento = 0.9;
                 break;
             default:
@@ -433,14 +490,59 @@ static String especialidad() {
         return descuento;
     }
 
-    static double calcularSubtotal(double cantidadBebida, double precioBebida, double precioComplemento,
-            double subtotalPizzas) {
+    static String promocion(String dia){
+        String promocion = "";
+        switch (dia) {
+            case "Lunes":
+                promocion = "Combo Lunes: 30% de Descuento en Pizzas";
+                break;
+            case "Miercoles":
+                promocion = "Combo Miercoles: 50% de Descuento en Pizzas";
+                break;
+            case "Sabado": case "Domingo":
+                promocion = "Combo Sabado y Domingo: 10% de Descuento en Pizzas";
+                break;
+            default:
+                promocion = "Sin promocion aplicada";
+                break;
+        }
+        return promocion;
+    }
+
+    static double calcularSubtotal(double cantidadBebida, double precioBebida, double precioComplemento, double subtotalPizzas) {
         return subtotalPizzas + (cantidadBebida * precioBebida) + precioComplemento;
     }
 
     static double calcularTotal(double subtotal) {
         double iva = subtotal * 0.16;
         return subtotal + iva;
+    }
+    
+    static double realizarPago(double total) {
+        double pago = 0.0;
+        do {
+            print("El cliente paga con: ");
+            pago = sc.nextDouble();
+            if (pago < total) {
+                print("El pago no es suficiente!");
+            }
+        } while (pago < total);
+        
+        return pago;
+    }
+
+    static double calcularCambio(double total, double pago) {
+        return pago - total;
+    }
+
+
+     static void mostrarPago(String metodoDePago, double pago, double total) {
+        if (metodoDePago.equals("Efectivo")) {
+            print("PAGO EN EFECTIVO:                 $" + pago);
+            print("CAMBIO:                           $" + calcularCambio(total, pago));
+        } else {
+            print("PAGO CON TARJETA:                 $" + total);
+        }
     }
 
     static void mostrarTicket(
@@ -457,11 +559,14 @@ static String especialidad() {
             String tamanioBebida,
             int cantidadBebida,
             String complemento,
+            int[] fecha,
+            String diaSemana,
             double precioBebida,
             double precioComplemento,
             double total,
             double descuento,
-            String elegirMetodoPago) {
+            String elegirMetodoPago,
+            double pago) {
 
 /*             String metodopago = "";
 
@@ -489,15 +594,13 @@ static String especialidad() {
         print("=========================================");
         print("Cliente: " + nombreCliente);
         print("Tipo: " + tipoPedido);
-        print("Día: Lunes (Promocion del 30% aplicada)");
-        print("Fecha: 28/09/2026");
+        print("Dia: " + diaSemana + " " + promocion(diaSemana));
+        print("Fecha: " + fecha[0] + "/" + fecha[1] + "/" + fecha[2]);
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
-        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "       $"
-                + (precioTamanioPizza + precioEsp) * cantidadpizza);
-        print("" + cantidadBebida + "    Refr. " + saborBebida + " " + tamanioBebida + "       $"
-                + precioBebida * cantidadBebida);
+        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "       $" + (precioTamanioPizza + precioEsp) * cantidadpizza);
+        print(" " + cantidadBebida + "    Refr. " + saborBebida + " " + tamanioBebida + "       $" + precioBebida * cantidadBebida);
         print(" 1     Complemento: " + complemento + " " + "   $" + precioComplemento);
         print("=========================================");
         print("SUBTOTAL:                         $" + subtotal);
@@ -506,12 +609,7 @@ static String especialidad() {
         print("");
         print("TOTAL A PAGAR:                    $" + total);
         print("");
-        if (elegirMetodoPago.equals("Efectivo")) {
-            print("Pagó con: Efectivo:           $500.00");
-            print("Cambio:                       $296.59");
-        } else {
-            print("Pagó con Tarjeta:             $203.41");
-        }
+        mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
         print("   ¡Gracias por su compra en Cinthia's!  ");
         print("=========================================");
