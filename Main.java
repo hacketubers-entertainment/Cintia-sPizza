@@ -17,7 +17,7 @@ public class Main {
         String especi = especialidad();
         double precioTamanioPizza = obtenerPreciotamanio(tamaniopizza);
         double precioEsp = obtenerPrecioEspecialidad(especi);
-        double subtotalPizzas = calcularSubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
+        double subtotalPizzas = SubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
 
         // Llamadas de las BEBIDAS
         int cantidadBebidas = cantidadBebidas();
@@ -32,7 +32,8 @@ public class Main {
         double precioComplemento = obtenerPrecioComplemento(complementos);
         double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
-        double subtotal = calcularSubtotal(cantidadBebidas, precioBebida, precioComplemento, subtotalPizzas * factorDescuento);
+        double subtotal = calcularSubtotal(cantidadBebidas, precioBebida, precioComplemento,
+                subtotalPizzas * factorDescuento);
         double total = calcularTotal(subtotal);
 
         String metodoPago = elegirMetodoPago();
@@ -132,81 +133,83 @@ public class Main {
         return cantidad;
     }
 
-    static double calcularSubtotalPizzas(double precioTamanio, double precioEsp, int cantidadpizza) {
+    static double SubtotalPizzas(double precioTamanio, double precioEsp, int cantidadpizza) {
         double precioUnaPizza = precioTamanio + precioEsp;
         return precioUnaPizza * cantidadpizza;
     }
 
-    static String elegirPizza() {
-        String nombrePizza = "";
-        boolean invalido;
-        do {
-            invalido = false;
-            print("Elije el numero de la pizza: ");
-            print("1. Pizza de queso");
-            print("2. Pizza de pepperoni");
-            print("3. Pizza Hawaiana");
-            print("4. Pizza Mexicana");
 
+
+    static void mostrarMenuPizzas() {
+        print("Elije el numero de la pizza: ");
+        print("1. Pizza de queso");
+        print("2. Pizza de pepperoni");
+        print("3. Pizza Hawaiana");
+        print("4. Pizza Mexicana");
+    }
+
+    static String obtenerNombrePizza(int opcion) {
+        switch (opcion) {
+            case 1:
+                return "Pizza de queso";
+            case 2:
+                return "Pizza de pepperoni";
+            case 3:
+                return "Pizza Hawaiana";
+            case 4:
+                return "Pizza Mexicana";
+            default:
+                return "";
+        }
+    }
+
+    static String elegirPizza() {
+        while (true) {
+            mostrarMenuPizzas();
             int opcion = sc.nextInt();
             sc.nextLine();
-
-            switch (opcion) {
-                case 1:
-                    nombrePizza = "Pizza de queso";
-                    break;
-                case 2:
-                    nombrePizza = "Pizza de pepperoni";
-                    break;
-                case 3:
-                    nombrePizza = "Pizza Hawaiana";
-                    break;
-                case 4:
-                    nombrePizza = "Pizza Mexicana";
-                    break;
-                default:
-                    print("Opcion invalida, intenta de nuevo");
-                    invalido = true;
+            String nombrePizza = obtenerNombrePizza(opcion);
+            if (nombrePizza.equals("") == false) {
+                return nombrePizza;
             }
-        } while (invalido);
+            print("Opcion invalida, intenta de nuevo");
+        }
+    }
 
-        return nombrePizza;
+    static void mostrarMenuTamanios() {
+        print("Que medida de pizza, selecciona el numero");
+        print("1. Familiar ($300)");
+        print("2. Grande ($250)");
+        print("3. Mediano ($200)");
+        print("4. Chico ($150)");
+    }
 
+    static String obtenerNombreTamanio(int opcion) {
+        switch (opcion) {
+            case 1:
+                return "familiar";
+            case 2:
+                return "grande";
+            case 3:
+                return "mediano";
+            case 4:
+                return "chico";
+            default:
+                return "";
+        }
     }
 
     static String tamanioPizza() {
-        String tamaniopizza = "";
-        boolean invalido;
-        do {
-            invalido = false;
-            print("Que medida de pizza, selecciona el numero");
-            print("1. Familiar ($300)");
-            print("2. Grande ($250)");
-            print("3. Mediano ($200)");
-            print("4. Chico ($150)");
-            int opcionTamanioPizza = sc.nextInt();
+        while (true) {
+            mostrarMenuTamanios();
+            int opcion = sc.nextInt();
             sc.nextLine();
-
-            switch (opcionTamanioPizza) {
-                case 1:
-                    tamaniopizza = "familiar";
-                    break;
-                case 2:
-                    tamaniopizza = "grande";
-                    break;
-                case 3:
-                    tamaniopizza = "mediano";
-                    break;
-                case 4:
-                    tamaniopizza = "chico";
-                    break;
-                default:
-                    print("Opcion invalida, intenta de nuevo");
-                    invalido = true;
+            String tamaniopizza = obtenerNombreTamanio(opcion);
+            if (tamaniopizza.equals("") == false) {
+                return tamaniopizza;
             }
-        } while (invalido);
-
-        return tamaniopizza;
+            print("Opcion invalida, intenta de nuevo");
+        }
     }
 
     static double obtenerPreciotamanio(String tamaniopizza) {
@@ -222,38 +225,40 @@ public class Main {
             default:
                 return 0.0;
         }
-    }       
-
-    static String especialidad() {
-        String esp = "";
-        boolean invalido;
-        do {
-            invalido = false;
-            print("Selecciona la especialidad: ");
-            print("1. Orilla rellena de queso ($30)");
-            print("2. Extra queso ($25)");
-            print("3. Sin especialidad ($0)");
-            int opcionEsp = sc.nextInt();
-            sc.nextLine();
-
-            switch (opcionEsp) {
-                case 1:
-                    esp = "Orilla rellena de queso";
-                    break;
-                case 2:
-                    esp = "Extra queso";
-                    break;
-                case 3:
-                    esp = "Sin especialidad";
-                    break;
-                default:
-                    print("Opcion invalida, intenta de nuevo");
-                    invalido = true;
-            }
-        } while (invalido);
-
-        return esp;
     }
+
+static void mostrarMenuEspecialidades() {
+    print("Selecciona la especialidad: ");
+    print("1. Orilla rellena de queso ($30)");
+    print("2. Extra queso ($25)");
+    print("3. Sin especialidad ($0)");
+}
+
+static String obtenerNombreEspecialidad(int opcion) {
+    switch (opcion) {
+        case 1:
+            return "Orilla rellena de queso";
+        case 2:
+            return "Extra queso";
+        case 3:
+            return "Sin especialidad";
+        default:
+            return "";
+    }
+}
+
+static String especialidad() {
+    while (true) {
+        mostrarMenuEspecialidades();
+        int opcion = sc.nextInt();
+        sc.nextLine();
+        String esp = obtenerNombreEspecialidad(opcion);
+        if (esp.equals("") == false) {
+            return esp;
+        }
+        print("Opcion invalida, intenta de nuevo");
+    }
+}
 
     static double obtenerPrecioEspecialidad(String esp) {
         switch (esp) {
@@ -332,7 +337,7 @@ public class Main {
         return diaSemana;
     }
 
-    // ---- FUNCIÓN ----
+    
     static int cantidadBebidas() {
         int cantidad = 0;
         boolean invalido = false;
@@ -352,7 +357,7 @@ public class Main {
         return cantidad;
     }
 
-    // ---- FUNCIÓN ----
+    
     static String saborBebida() {
         do {
             print("[C]: Coca-Cola");
@@ -376,7 +381,7 @@ public class Main {
         } while (true);
     }
 
-    // ---- FUNCIÓN ----
+    
     static String tamanioBebida() {
         do {
             print("[C]: Chico ----> $16");
@@ -397,7 +402,6 @@ public class Main {
         } while (true);
     }
 
-    // ---- NUEVA FUNCION ----
     static double obtenerPrecioBebida(String tamanio) {
         switch (tamanio) {
             case "Chico":
@@ -475,7 +479,9 @@ public class Main {
             case "Miercoles":
                 descuento = 0.5;
                 break;
-            case "Sabado": case "Domingo":
+            case "Sabado": 
+                descuento = 0.7;
+            case "Domingo":
                 descuento = 0.9;
                 break;
             default:
@@ -561,6 +567,26 @@ public class Main {
             double descuento,
             String elegirMetodoPago,
             double pago) {
+
+/*             String metodopago = "";
+
+            if (elegirMetodoPago.equals("Efectivo")) {
+            metodopago = "Pagó con: Efectivo:           $500.00 \n"
+             + "Cambio:                       $296.59";
+        } else {
+            metodopago ="Pagó con Tarjeta:             $203.41";
+        }
+
+            String recibo = "===============\n"
+                + "cinthias pizza\n"
+                + "ticket de compra\n"
+                + "---------------\n"
+                + "cliente " + nombreCliente
+                + metodopago;
+
+            print (recibo);
+            return recibo; */
+
 
         print("=========================================");
         print("             CINTHIA'S PIZZA             ");
