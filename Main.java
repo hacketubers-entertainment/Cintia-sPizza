@@ -19,12 +19,11 @@ public class Main {
         double precioEsp = obtenerPrecioEspecialidad(especi);
         double subtotalPizzas = calcularSubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
 
-        // Llamadas de las BEBIDAS
         int cantidadBebidas = cantidadBebidas();
         String sabor = saborBebida();
         String tamanio = tamanioBebida();
 
-        String complementos = complementos();
+        String complementos = pedirComplementos();
 
         double precioBebida = obtenerPrecioBebida(tamanio);
         double precioComplemento = obtenerPrecioComplemento(complementos);
@@ -277,57 +276,85 @@ public class Main {
         return diaSemana;
     }
 
-    // ---- FUNCIÓN ----
-    static int cantidadBebidas() {
-        int cantidad = 0;
-        boolean invalido = false;
+    // ==============================================
+    // ============== FUNCIÓN DIVIDIDA ==============
 
-        do{
-            print("¿Cuantas bebidas vas a querer?");
-            cantidad = sc.nextInt();
-            sc.nextLine();
-
-            if (cantidad <= 0) {
-                print("Seleccione una cantidad valida");
-                invalido = true;    
-            } else {
-                invalido = false;
-            }
-        } while (invalido);
+    // SOLICITA y CAPTURA la cantidad
+    static int solicitarCantidadBebidas() {
+        print("¿Cuantas bebidas vas a querer?");
+        int cantidad = sc.nextInt();
+        sc.nextLine();
         return cantidad;
     }
 
-    // ---- FUNCIÓN ----
-    static String saborBebida() {
-        do {
-            print("[C]: Coca-Cola");
-            print("[P]: Pepsi");
-            print("[M]: Mundet");
-            print("[S]: Squirt");
-            print("Opcion: ");
-            String saborBebida = sc.nextLine();
-            switch (saborBebida.toUpperCase()) {
-                case "C":
-                    return saborBebida = "Coca-Cola";
-                case "P":
-                    return saborBebida = "Pepsi";
-                case "M":
-                    return saborBebida = "Mundet";
-                case "S":
-                    return saborBebida = "Squirt";
-                default:
-                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");    
-            } 
-        } while (true);
+    // WHILE 
+    static int cantidadBebidas() {
+        int cantidad = solicitarCantidadBebidas();
+
+        while (cantidad < 0) {
+            System.out.println("Error: Selecione una cantidad valida");
+            cantidad = sc.nextInt();
+        }
+        return cantidad;
     }
 
-    // ---- FUNCIÓN ----
+    // ==============================================
+    // ============== FUNCIÓN DIVIDIDA ==============
+
+    // MUESTRA los sabores disponibles
+    static void mostrarMenuBebida() {
+        print("[C]: Coca-Cola");
+        print("[P]: Pepsi");
+        print("[M]: Mundet");
+        print("[S]: Squirt");
+        print("Opcion: ");
+    }
+
+    // SWITCH
+    static String obtenerSaborBebida(String opcion) {
+        switch (opcion.toUpperCase()) {
+            case "C":
+                return "Coca-Cola";
+            case "P":
+                return "Pepsi";
+            case "M":
+                return "Mundet";
+            case "S":
+                return "Squirt";
+            default:
+                return null;
+        }
+    }
+
+    // WHILE
+    static String saborBebida() {
+        while (true) {
+            mostrarMenuBebida();
+
+            String opcion = sc.nextLine();
+            String sabor = obtenerSaborBebida(opcion);
+
+            if (sabor != null) {
+                return sabor;
+            }
+        }
+    }
+    
+    // ==============================================
+    // ============== FUNCIÓN DIVIDIDA ==============
+
+    // SOLICITA y CAPTURA el tamaño 
+    static void mostrarMenuBebidas() {
+        print("[C]: Chico ----> $16");
+        print("[M]: Mediano ----> $20");
+        print("[G]: Grande ----> $25");
+        print("Opcion: ");
+    }
+
+    // SWITCH
     static String tamanioBebida() {
         do {
-            print("[C]: Chico ----> $16");
-            print("[M]: Mediano ----> $20");
-            print("[G]: Grande ----> $25");
-            print("Opcion: ");
+            mostrarMenuBebidas();
             String tamanioBebida = sc.nextLine();
             switch (tamanioBebida.toUpperCase()) {
                 case "C":
@@ -342,7 +369,7 @@ public class Main {
         } while (true);
     }
 
-    // ---- NUEVA FUNCION ----
+    // GUARDA y RETORNA el precio 
     static double obtenerPrecioBebida(String tamanio) {
         switch (tamanio) {
             case "Chico":
@@ -356,29 +383,39 @@ public class Main {
         }
     }
 
-    static String complementos() {
-        do {
-            print("Selecciona algun complemento: ");
-            print("[S]: Salsas ----> $20");
-            print("[P]: Pan con ajo ----> $50");
-            print("[F]: Papas a la francesa ----> $75");
-            print("Opcion: ");
-            String elegirComplemento = sc.nextLine();
+    // ==============================================
+    // ============== FUNCIÓN DIVIDIDA ==============
 
-            switch (elegirComplemento.toUpperCase()) {
-                case "S":
-                    return "Salsas";
-                case "P":
-                    return "Pan con ajo";
-                case "F":
-                    return "Papas a la francesa";
-                default:
-                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
+    // SOLICITA y CAPTURA el complemento
+    static void mostrarSubMenuComplemento() {
+        print("Selecciona algun complemento: ");
+        print("[S]: Salsas ----> $20");
+        print("[P]: Pan con ajo ----> $50");
+        print("[F]: Papas a la francesa ----> $75");
+        print("Opcion: ");
+    }
+
+    // SWITCH
+    static String pedirComplementos() {
+
+        do {
+        mostrarSubMenuComplemento();
+        String elegirComplemento = sc.nextLine();
+        switch (elegirComplemento.toUpperCase()) {
+            case "S":
+                 return "Salsas";
+            case "P":
+                 return "Pan con ajo";
+            case "F":
+                return "Papas a la francesa";
+            default:
+                print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
             }
         } while (true);
     }
 
-    // ---- FUNCIÓN ----
+    // ==============================================
+    
     static double obtenerPrecioComplemento(String complemento) {
         switch (complemento) {
             case "Salsas":
@@ -394,10 +431,7 @@ public class Main {
 
     static String elegirMetodoPago(){
         while (true) {
-            print("Metodo de pago:");
-            print("[E]: Efectivo");
-            print("[T]: Tarjeta");
-            print("Opcion: ");
+            mostrarMetodoPago();
             String metodoDePago = sc.nextLine();
 
             switch (metodoDePago.toUpperCase()) {
@@ -409,6 +443,13 @@ public class Main {
                     print("Seleccionaste un metodo de pago invalido. Intentalo de nuevo ");        
             }
         }
+    }
+
+    static void mostrarMetodoPago() {
+        print("Metodo de pago:");
+        print("[E]: Efectivo");
+        print("[T]: Tarjeta");
+        print("Opcion: ");
     }
 
     static double calcularDescuento(){
