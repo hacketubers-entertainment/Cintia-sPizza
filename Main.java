@@ -2,11 +2,11 @@ import java.util.Scanner;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
+    static double subtotal = 0.0;
 
     public static void main(String[] args) {
         mostrarMenu();
-        print("Ingresa el nombre del cliente: ");
-        String nombreCliente = sc.nextLine();
+        String nombreCliente = registrarCliente();
 
         String tipoPedido = tipoPedido();
 
@@ -31,8 +31,7 @@ public class Main {
         double precioComplemento = obtenerPrecioComplemento(complementos);
         double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
-        double subtotal = calcularSubtotal(cantidadBebidas, precioBebida, precioComplemento, subtotalPizzas * factorDescuento);
-        double total = calcularTotal(subtotal);
+        double total = calcularTotal();
 
         String metodoPago = elegirMetodoPago();
         double pago = realizarPago(total);
@@ -44,7 +43,6 @@ public class Main {
                 cantidadPizza,
                 tamaniopizza,
                 especi,
-                subtotal,
                 precioTamanioPizza,
                 precioEsp,
                 sabor,
@@ -65,32 +63,27 @@ public class Main {
 
     static void mostrarMenu() {
         print("===================================================");
-        print("             CINTIAS'S PIZZA              ");
-        print("===================================================");
-        print("Seleccione una opcion:");
-        print("[D] Mostrar Descuentos y Promociones ");
-        print("[CUALQUIER LETRA] Registrar Pedido");
+        print("                 CINTIAS'S PIZZA              ");
         print("===================================================");
         mostrarPromociones();
     }
 
     static void mostrarPromociones(){
-        print("Seleccione una opcion: ");
-        String opcion = sc.nextLine();
-        switch (opcion) {
-            case "D":
-            case "d":
-                print("===================================================");
-                print("                PROMOCIONES Y DESCUENTOS           ");
-                print("===================================================");
-                print(promocion("Lunes"));
-                print(promocion("Miercoles"));
-                print(promocion("Sabado"));
-                print("");
-                break;
-            default:
-                break;
+        print("              PROMOCIONES Y DESCUENTOS           ");
+        print("===================================================");
+        print(promocion("Lunes"));
+        print(promocion("Miercoles"));
+        print(promocion("Sabado"));
+        print("");
+    }
+
+    static String registrarCliente(){
+        String nombreCliente = "";
+        while (nombreCliente.length() < 3) {
+            print("Ingresa el nombre del cliente: ");
+            nombreCliente = sc.nextLine();
         }
+        return nombreCliente;
     }
 
     static String tipoPedido() {
@@ -544,11 +537,7 @@ public class Main {
         return promocion;
     }
 
-    static double calcularSubtotal(double cantidadBebida, double precioBebida, double precioComplemento, double subtotalPizzas) {
-        return subtotalPizzas + (cantidadBebida * precioBebida) + precioComplemento;
-    }
-
-    static double calcularTotal(double subtotal) {
+    static double calcularTotal() {
         double iva = subtotal * 0.16;
         return subtotal + iva;
     }
@@ -587,7 +576,6 @@ public class Main {
             int cantidadpizza,
             String tamaniopizza,
             String especi,
-            double subtotal,
             double precioTamanioPizza,
             double precioEsp,
             String saborBebida,
@@ -633,8 +621,8 @@ public class Main {
     static void print(String texto) {
         System.out.println(texto);
     }
-}
 
-// ticket(nombreCliente, tipoPedido, diaSemana, pizza, tamaniopizza, especi,
-// precioTamanioPizza, precioEsp, sabor, tamanio, complementos,
-// precioBebida, precioComplemento);
+    static double convertirDouble(String string){ 
+        return Double.parseDouble(string);
+    }
+}
