@@ -157,7 +157,7 @@ public class Main {
     static int solicitarCantidadPizzas() {
         print("Cuantas pizzas quieres");
         int cantidad = sc.nextInt();
-        sc.nextLine();  
+        sc.nextLine();
         return cantidad;
     }
 
@@ -178,19 +178,36 @@ public class Main {
     }
 
     static String[][] pedirPizzas(int cantidad) {
-    String[][] pizzas = new String[cantidad][4];
+        String[][] pizzas = new String[cantidad][4];
 
-    for (int i = 0; i < cantidad; i++) {
-        print("--- Pizza " + (i + 1) + " de " + cantidad + " ---");
+        for (int i = 0; i < cantidad; i++) {
+            print("--- Pizza " + (i + 1) + " de " + cantidad + " ---");
 
-        pizzas[i][0] = elegirPizza();
-        pizzas[i][1] = tamanioPizza();
-        pizzas[i][2] = especialidad();
-        double precio = obtenerPreciotamanio(pizzas[i][1]) + obtenerPrecioEspecialidad(pizzas[i][2]);
-        pizzas[i][3] = String.valueOf(precio);
+            pizzas[i][0] = elegirPizza();
+            pizzas[i][1] = tamanioPizza();
+            pizzas[i][2] = especialidad();
+            double precio = obtenerPreciotamanio(pizzas[i][1]) + obtenerPrecioEspecialidad(pizzas[i][2]);
+            pizzas[i][3] = String.valueOf(precio);
+        }
+        return pizzas;
     }
-    return pizzas;
-}
+
+    static double calcularSubtotalPizzas(String[][] pizzas) {
+        double total = 0.0;
+
+        for (int i = 0; i < pizzas.length; i++) {
+            total += convertirDouble(pizzas[i][3]);
+        }
+        return total;
+    }
+
+    static void mostrarDetallePizzas(String[][] pizzas) {
+
+        for (int i = 0; i < pizzas.length; i++) {
+            System.out.printf("     %-28s$%.2f%n", pizzas[i][0] + " " + pizzas[i][1], convertirDouble(pizzas[i][3]));
+            print("       + " + pizzas[i][2]);
+        }
+    }
 
     static void mostrarMenuPizzas() {
         print("Elije el numero de la pizza: ");
