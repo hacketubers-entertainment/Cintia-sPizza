@@ -800,7 +800,8 @@ public class Main {
                 elegirMetodoPago,
                 pago,
                 bebidas,
-                complemento
+                complemento,
+                pizzas
             );
 
 
@@ -818,7 +819,8 @@ public class Main {
             String metodoPago,
             double pago,
             String[][] bebidas,
-            String[][] complementos
+            String[][] complementos,
+            String[][] pizzas
         ) {
         String[] datos = {
                 nombreCliente,
@@ -832,6 +834,7 @@ public class Main {
                 Double.toString(pago)
         };
         int idRegistro = crearLinea(datos, "ordenes.csv");
+        guardarPizzas(pizzas, idRegistro);
         guardarBebidas(bebidas, idRegistro);
         guardarComplementos(complementos, idRegistro);
     }
@@ -860,11 +863,17 @@ public class Main {
     }
     
 
-    static void guardarPizzas(String[][] pizzas) {
+    static void guardarPizzas(String[][] pizzas, int idRegistro) {
          
         for (int i = 0; i < pizzas.length; i++) {
-            String[] datos = pizzas[i];
-            crearLinea(datos, "pizzas.csv");
+            String[] datos = {
+                pizzas[i][0],
+                pizzas[i][1],
+                pizzas[i][2],
+                pizzas[i][3],
+                String.valueOf(idRegistro)
+            };
+        crearLinea(datos, "pizzas.csv"); 
         }
     }
     
