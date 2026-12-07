@@ -8,6 +8,7 @@ import java.util.Scanner;
 public class Main {
     static Scanner sc = new Scanner(System.in);
     static double subtotal = 0.0;
+    static int idOrden = 0;
 
     public static void main(String[] args) {
         mostrarMenu();
@@ -854,11 +855,11 @@ public class Main {
     static void crearLinea(String[] datos, String archivo) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(archivo, true))) {
             int ultimaLinea = calcNumLineas(archivo);
-            int id = ultimaLinea;
+            idOrden = ultimaLinea;
             do {
-                id++;
-            } while (id == buscarID(id, archivo));
-            String linea = id + ",";
+                idOrden++;
+            } while (idOrden == buscarID(idOrden, archivo));
+            String linea = idOrden + ",";
             for (int i = 0; i < datos.length; i++) {
                 linea = linea + datos[i].concat(",");
             }
