@@ -8,7 +8,6 @@ import java.util.Scanner;
 public class Main {
     static Scanner sc = new Scanner(System.in);
     static double subtotal = 0.0;
-    static int idOrden = 0;
 
     public static void main(String[] args) {
         mostrarMenu();
@@ -45,10 +44,6 @@ public class Main {
                 tipoPedido,
                 pizzas,
                 cantidadPizza,
-                //tamaniopizza,
-                //especi,
-                //precioTamanioPizza,
-                //precioEsp,
                 cantidadBebidas,
                 bebidas,
                 cantidadComplementos,
@@ -787,9 +782,9 @@ public class Main {
         print("=========================================");
         System.out.printf("SUBTOTAL:                         $%.2f%n", subtotal);
         System.out.printf("DESCUENTO APLICADO               -$%.2f%n", descuento);
-        System.out.printf("IVA (16%%)                        $%.2f%n", total - subtotal);
+        System.out.printf("IVA (16%%)                         $%.2f%n", total - subtotal);
         print("");
-        System.out.printf("TOTAL A PAGAR:                     $%.2f%n", total);
+        System.out.printf("TOTAL A PAGAR:                    $%.2f%n", total);
         print("");
         mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
@@ -803,10 +798,10 @@ public class Main {
                 total,  
                 descuento,
                 elegirMetodoPago,
-                pago
-            ); guardarPizzas(pizzas);
-                guardarBebidas(bebidas);
-                guardarComplementos(complemento);
+                pago,
+                bebidas,
+                complemento
+            );
 
 
     }
@@ -821,7 +816,10 @@ public class Main {
             double total,
             double descuento,
             String metodoPago,
-            double pago) {
+            double pago,
+            String[][] bebidas,
+            String[][] complementos
+        ) {
         String[] datos = {
                 nombreCliente,
                 tipoPedido,
@@ -833,22 +831,34 @@ public class Main {
                 metodoPago,
                 Double.toString(pago)
         };
-        crearLinea(datos, "ordenes.csv");
+        int idRegistro = crearLinea(datos, "ordenes.csv");
+        guardarBebidas(bebidas, idRegistro);
+        guardarComplementos(complementos, idRegistro);
     }
 
-    static void guardarBebidas(String[][] bebidas) {
+    static void guardarBebidas(String[][] bebidas, int idRegistro) {
         for (int i = 0; i < bebidas.length; i++) {
-            String[] datos = bebidas[i];
-            crearLinea(datos, "bebidas.csv");
-        }
+            String[] datos = {
+            bebidas[i][0],
+            bebidas[i][1],
+            bebidas[i][2],
+            String.valueOf(idRegistro)
+            };
+        crearLinea(datos, "bebidas.csv");
+        }   
     }
 
-    static void guardarComplementos(String[][] complementos) {
+    static void guardarComplementos(String[][] complementos, int idRegistro) {
         for (int i = 0; i < complementos.length; i++) {
-            String[] datos = complementos[i];
-            crearLinea(datos, "complementos.csv");
-        }
+            String[] datos = {
+                complementos[i][0],
+                complementos[i][1],
+                String.valueOf(idRegistro)
+            };
+        crearLinea(datos, "complementos.csv");    
+        }  
     }
+    
 
     static void guardarPizzas(String[][] pizzas) {
          
@@ -866,14 +876,15 @@ public class Main {
         return Double.parseDouble(string);
     }
 
-    static void crearLinea(String[] datos, String archivo) {
+    static int crearLinea(String[] datos, String archivo) {
+        int id = 0;
         try (PrintWriter pw = new PrintWriter(new FileWriter(archivo, true))) {
             int ultimaLinea = calcNumLineas(archivo);
-            idOrden = ultimaLinea;
+            id = ultimaLinea;
             do {
-                idOrden++;
-            } while (idOrden == buscarID(idOrden, archivo));
-            String linea = idOrden + ",";
+                id++;
+            } while (id == buscarID(id, archivo));
+            String linea = id + ",";
             for (int i = 0; i < datos.length; i++) {
                 linea = linea + datos[i].concat(",");
             }
@@ -881,6 +892,7 @@ public class Main {
         } catch (IOException e) {
             print("No se pudo crear el archivo: " + e.getMessage());
         }
+        return id;
     }
 
     static String select(int buscar, String archivo) {
