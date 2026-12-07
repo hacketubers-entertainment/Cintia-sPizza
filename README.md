@@ -139,3 +139,9 @@
         Registrar el método de pago
         Generar el ticket o comprobante final
     FIN
+
+### Sistema de archivos
+
+IOException
+PrintWriter
+FileReader
