@@ -648,7 +648,12 @@ public class Main {
 
     static void crearLinea(String[] datos, String archivo) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(archivo, true))) {
-            String linea = "";
+            int ultimaLinea = calcNumLineas(archivo);
+            int id = ultimaLinea;
+            do {
+                id++;
+            } while (id == buscarID(id, archivo));
+            String linea = id + ",";
             for (int i = 0; i < datos.length; i++) {
                 linea = linea + datos[i].concat(",");
             }
@@ -658,18 +663,18 @@ public class Main {
         }
     }
 
-    static String buscarID(int buscar, String archivo){
+    static String select(int buscar, String archivo){
         String linea = "";
         int indice = 0;
         int id = 0;
         do {
             linea = leerLinea(indice++, archivo);
             try {
-                String[] partes = linea.split(",");
+                String[] partes = dividirString(linea);
                 id = Integer.parseInt(partes[0]);
-            } catch (NullPointerException e) {
-                linea = "";
             } catch (NumberFormatException e) {
+                linea = "";
+            } catch (IllegalArgumentException e) {
                 linea = "";
             }
             if (indice < 0 || indice > calcNumLineas(archivo)) {
@@ -677,6 +682,43 @@ public class Main {
             }
         } while (id != buscar);
         return linea;
+    }
+
+    static String[] dividirString(String string){
+        String[] partes = null;
+        try {
+                partes = string.split(",");
+            } catch (NullPointerException e) {
+                string = "";
+                throw new IllegalArgumentException("No se encontraron datos");
+            }
+        return partes;
+    }
+
+    static int buscarID(int buscar, String archivo){
+        BufferedReader br = null;
+        String lineaActual = "";
+        int id = -1;
+        try {
+            br = new BufferedReader(new FileReader(archivo));
+            while ((lineaActual = br.readLine()) != null) {
+                String[] partes = dividirString(lineaActual);
+                try{
+                    int idActual = Integer.parseInt(partes[0]); 
+                    if (idActual == buscar){
+                        id = idActual;
+                        break;
+                    }   
+                } catch (NumberFormatException e) {
+                    print("Error al dormatear id");
+                }  
+            }
+        } catch (IOException e) {
+            print("Error al leer la linea: " + e.getMessage());
+        } finally{
+            cerrar(br);
+        }
+        return id;
     }
 
     static String leerLinea(int linea, String archivo){
