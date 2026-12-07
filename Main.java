@@ -75,6 +75,7 @@ public class Main {
     }
 
     static void mostrarPromociones(){
+        print("===================================================");
         print("              PROMOCIONES Y DESCUENTOS           ");
         print("===================================================");
         print(promocion("Lunes"));
