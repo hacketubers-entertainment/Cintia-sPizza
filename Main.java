@@ -1,10 +1,10 @@
-import java.util.Arrays;
-import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.io.FileReader;
-import java.io.BufferedReader;
+import java.util.Arrays;
+import java.util.Scanner;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
@@ -26,21 +26,24 @@ public class Main {
         double subtotalPizzas = SubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
 
         int cantidadBebidas = cantidadBebidas();
-        String sabor = saborBebida();
-        String tamanio = tamanioBebida();
+        String[][] bebidas = pedirBebidas(cantidadBebidas);
+        double subtotalBebidas = calcularSubtotalBebidas(bebidas);
 
-        String complementos = pedirComplementos();
         int[] fecha = fecha();
         String diaSemana = diaSemana();
 
-        double precioBebida = obtenerPrecioBebida(tamanio);
-        double precioComplemento = obtenerPrecioComplemento(complementos);
+        int cantidadComplementos = cantidadComplementos();
+        String[][] complementos = pedirComplementos(cantidadComplementos);
+        double subtotalComplementos = calcularSubtotalComplementos(complementos);
+
+
         double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
+        subtotal = (subtotalPizzas * factorDescuento) + subtotalBebidas + subtotalComplementos;
         double total = calcularTotal();
-
+        
         String metodoPago = elegirMetodoPago();
-        double pago = realizarPago(total);
+        double pago = realizarPago(total, metodoPago);
 
         mostrarTicket(
                 nombreCliente,
@@ -51,18 +54,17 @@ public class Main {
                 especi,
                 precioTamanioPizza,
                 precioEsp,
-                sabor,
-                tamanio,
                 cantidadBebidas,
+                bebidas,
+                cantidadComplementos,
                 complementos,
                 fecha,
                 diaSemana,
-                precioBebida,
-                precioComplemento,
+                subtotalBebidas,
                 total,
                 descuento,
                 metodoPago,
-                pago);
+                pago); 
 
         sc.close();
     }
@@ -334,12 +336,52 @@ static String especialidad() {
         return diaSemana;
     }
 
-    // ==============================================
+    // =====================================================
+    // ============== BEBIDAS ==============================
+
+    static String[][] pedirBebidas(int cantidad) {
+        String[][] bebidas = new String[cantidad][3];
+
+        for (int i = 0; i < cantidad; i++) {
+            print("--- Bebida " + (i + 1) + " de " + cantidad + " ---");
+
+            bebidas[i][0] = saborBebida();
+            bebidas[i][1] = tamanioBebida();
+            bebidas[i][2] = String.valueOf(obtenerPrecioBebida(bebidas[i][1]));
+        }
+        return bebidas;
+    }
+
+    static void mostrarDetalleBebidas(String[][] bebidas) {
+
+        for (int i = 0; i < bebidas.length; i++) { 
+            System.out.print("          ");
+            String descripcion = "";
+            
+            for (int j = 0; j < bebidas[i].length; j++) {
+                if (j == 2) {
+                    System.out.printf("%-24s$%.2f%n", descripcion, convertirDouble(bebidas[i][j]));
+                } else {
+                descripcion += bebidas[i][j] + "  ";
+                }
+            }
+        }
+    }           
+
+    static double calcularSubtotalBebidas(String[][] bebidas) {
+        double total = 0.0;
+
+        for (int i = 0; i < bebidas.length; i++) {
+            total += convertirDouble(bebidas[i][2]);
+        }
+        return total;
+    }
+
     // ============== FUNCIÓN DIVIDIDA ==============
 
     // SOLICITA y CAPTURA la cantidad
     static int solicitarCantidadBebidas() {
-        print("¿Cuantas bebidas vas a querer?");
+        print("¿Cuantas BEBIDAS va a querer?");
         int cantidad = sc.nextInt();
         sc.nextLine();
         return cantidad;
@@ -352,11 +394,13 @@ static String especialidad() {
         while (cantidad < 0) {
             System.out.println("Error: Selecione una cantidad valida");
             cantidad = sc.nextInt();
+            sc.nextLine();
         }
         return cantidad;
     }
 
     static void mostrarMenuBebida() {
+        print("Selecciona el sabor de su bebida: ");
         print("[C]: Coca-Cola");
         print("[P]: Pepsi");
         print("[M]: Mundet");
@@ -395,6 +439,7 @@ static String especialidad() {
     }
 
     static void mostrarMenuBebidas() {
+        print("Selecciona el tamaño de su bebida: ");
         print("[C]: Chico ----> $16");
         print("[M]: Mediano ----> $20");
         print("[G]: Grande ----> $25");
@@ -432,8 +477,11 @@ static String especialidad() {
         }
     }
 
-    // ==============================================
-    // ============== FUNCIÓN DIVIDIDA ==============
+    // =====================================================
+    // ============== FIN BEBIDAS =========================
+
+    // =====================================================
+    // ============== COMPLEMENTOS =========================
 
     // SOLICITA y CAPTURA el complemento
     static void mostrarSubMenuComplemento() {
@@ -445,8 +493,7 @@ static String especialidad() {
     }
 
     // SWITCH
-    static String pedirComplementos() {
-
+    static String obtenerComplemento() {
         do {
         mostrarSubMenuComplemento();
         String elegirComplemento = sc.nextLine();
@@ -463,6 +510,7 @@ static String especialidad() {
         } while (true);
     }
 
+    
     static double obtenerPrecioComplemento(String complemento) {
         switch (complemento) {
             case "Salsas":
@@ -473,6 +521,68 @@ static String especialidad() {
                 return 75.0;
             default:
                 return 0.0;
+        }
+    }
+
+    static int solicitarCantidadComplementos() {
+        print("¿Cuantos COMPLEMENTOS va a querer?");
+        int cantidad = sc.nextInt();
+        sc.nextLine();
+        return cantidad;
+    }
+
+    static String[][] pedirComplementos(int cantidad) {
+        String[][] complemento = new String[cantidad][2];
+
+        for (int i = 0; i < cantidad; i++) {
+            print("--- Complemento " + (i + 1) + " de " + cantidad + " ---");
+
+            complemento[i][0] = obtenerComplemento();                    
+            complemento[i][1] = String.valueOf(obtenerPrecioComplemento(complemento[i][0]));   
+        }
+
+        return complemento;
+    }
+
+    static int cantidadComplementos() {
+        int cantidad = solicitarCantidadComplementos();
+
+        while (cantidad < 0) {
+            System.out.println("Error: Selecione una cantidad valida");
+            cantidad = sc.nextInt();
+            sc.nextLine();
+        }
+        return cantidad;
+    }
+
+    static double calcularSubtotalComplementos(String[][] complementos) {
+        double total = 0.0;
+
+        for (int i = 0; i < complementos.length; i++) {
+            total += convertirDouble(complementos[i][1]);
+        }
+        return total;
+    }
+
+    static void mostrarDetalleComplementos(String[][] complementos) {
+
+        for (int i = 0; i < complementos.length; i++) {
+            System.out.print("          ");
+
+            for (int j = 0; j < complementos[i].length; j++) {
+                if (j == 1) {
+                    System.out.printf("$%.2f%n", convertirDouble(complementos[i][j]));
+                } else {
+                    System.out.printf("%-24s", complementos[i][j]);
+                }
+            }
+        }    
+    }    
+
+    static void mostrarComplementos(int cantidad, String[][] complementos) {
+        if (cantidad > 0) {
+            print("" + cantidad + "    " + "  Complemento(s)");
+            mostrarDetalleComplementos(complementos);
         }
     }
 
@@ -541,9 +651,11 @@ static String especialidad() {
         double iva = subtotal * 0.16;
         return subtotal + iva;
     }
-
-    static double realizarPago(double total) {
+    
+    static double realizarPago(double total, String metodoPago) {
         double pago = 0.0;
+        if (metodoPago.equals("Tarjeta")) return pago;
+        
         do {
             print("El cliente paga con: ");
             pago = sc.nextDouble();
@@ -561,10 +673,10 @@ static String especialidad() {
 
      static void mostrarPago(String metodoDePago, double pago, double total) {
         if (metodoDePago.equals("Efectivo")) {
-            print("PAGO EN EFECTIVO:                 $" + pago);
-            print("CAMBIO:                           $" + calcularCambio(total, pago));
+            System.out.printf("PAGO EN EFECTIVO:                 $%.2f%n", pago);
+            System.out.printf("CAMBIO:                           $%.2f%n", calcularCambio(total, pago));
         } else {
-            print("PAGO CON TARJETA:                 $" + total);
+            System.out.printf("PAGO CON TARJETA:                 $%.2f%n", total);
         }
     }
 
@@ -577,14 +689,13 @@ static String especialidad() {
             String especi,
             double precioTamanioPizza,
             double precioEsp,
-            String saborBebida,
-            String tamanioBebida,
             int cantidadBebida,
-            String complemento,
+            String[][] bebidas,
+            int cantidadComplementos,
+            String[][] complemento,
             int[] fecha,
             String diaSemana,
-            double precioBebida,
-            double precioComplemento,
+            double subtotalBebidas,
             double total,
             double descuento,
             String elegirMetodoPago,
@@ -616,20 +727,21 @@ static String especialidad() {
         print("=========================================");
         print("Cliente: " + nombreCliente);
         print("Tipo: " + tipoPedido);
-        print("Dia: " + diaSemana + " " + promocion(diaSemana));
+        print("Dia: " + diaSemana + " || " + promocion(diaSemana));
         print("Fecha: " + fecha[0] + "/" + fecha[1] + "/" + fecha[2]);
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
-        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "       $" + (precioTamanioPizza + precioEsp) * cantidadpizza);
-        print(" " + cantidadBebida + "    Refr. " + saborBebida + " " + tamanioBebida + "       $" + precioBebida * cantidadBebida);
-        print(" 1     Complemento: " + complemento + " " + "   $" + precioComplemento);
+        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "      $" + (precioTamanioPizza + precioEsp) * cantidadpizza);
+        print("" + cantidadBebida + "    " + "  Refresco(s)");
+        mostrarDetalleBebidas(bebidas);
+        mostrarComplementos(cantidadComplementos, complemento); 
         print("=========================================");
-        print("SUBTOTAL:                         $" + subtotal);
-        print("DESCUENTO APLICADO                -$" + descuento);
-        print("IVA (16%)                          $" + (total - subtotal));
+        System.out.printf("SUBTOTAL:                         $%.2f%n", subtotal);
+        System.out.printf("DESCUENTO APLICADO               -$%.2f%n", descuento);
+        System.out.printf("IVA (16%%)                        $%.2f%n", total - subtotal);
         print("");
-        print("TOTAL A PAGAR:                    $" + total);
+       System.out.printf("TOTAL A PAGAR:                     $%.2f%n", total);
         print("");
         mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
