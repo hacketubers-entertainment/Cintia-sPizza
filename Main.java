@@ -1,4 +1,10 @@
+import java.util.Arrays;
 import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
@@ -214,7 +220,7 @@ public class Main {
             default:
                 return 0.0;
         }
-    }       
+    }
 
     static String especialidad() {
         String esp = "";
@@ -335,7 +341,7 @@ public class Main {
         return cantidad;
     }
 
-    // WHILE 
+    // WHILE
     static int cantidadBebidas() {
         int cantidad = solicitarCantidadBebidas();
 
@@ -346,10 +352,6 @@ public class Main {
         return cantidad;
     }
 
-    // ==============================================
-    // ============== FUNCIÓN DIVIDIDA ==============
-
-    // MUESTRA los sabores disponibles
     static void mostrarMenuBebida() {
         print("[C]: Coca-Cola");
         print("[P]: Pepsi");
@@ -387,11 +389,7 @@ public class Main {
             }
         }
     }
-    
-    // ==============================================
-    // ============== FUNCIÓN DIVIDIDA ==============
 
-    // SOLICITA y CAPTURA el tamaño 
     static void mostrarMenuBebidas() {
         print("[C]: Chico ----> $16");
         print("[M]: Mediano ----> $20");
@@ -417,7 +415,6 @@ public class Main {
         } while (true);
     }
 
-    // GUARDA y RETORNA el precio 
     static double obtenerPrecioBebida(String tamanio) {
         switch (tamanio) {
             case "Chico":
@@ -462,8 +459,6 @@ public class Main {
         } while (true);
     }
 
-    // ==============================================
-    
     static double obtenerPrecioComplemento(String complemento) {
         switch (complemento) {
             case "Salsas":
@@ -477,7 +472,7 @@ public class Main {
         }
     }
 
-    static String elegirMetodoPago(){
+    static String elegirMetodoPago() {
         while (true) {
             mostrarMetodoPago();
             String metodoDePago = sc.nextLine();
@@ -500,7 +495,7 @@ public class Main {
         print("Opcion: ");
     }
 
-    static double calcularDescuento(String diaSemana){
+    static double calcularDescuento(String diaSemana) {
         double descuento = 1.0;
         switch (diaSemana) {
             case "Lunes":
@@ -509,7 +504,8 @@ public class Main {
             case "Miercoles":
                 descuento = 0.5;
                 break;
-            case "Sabado": case "Domingo":
+            case "Sabado":
+            case "Domingo":
                 descuento = 0.9;
                 break;
             default:
@@ -541,7 +537,7 @@ public class Main {
         double iva = subtotal * 0.16;
         return subtotal + iva;
     }
-    
+
     static double realizarPago(double total) {
         double pago = 0.0;
         do {
@@ -551,14 +547,13 @@ public class Main {
                 print("El pago no es suficiente!");
             }
         } while (pago < total);
-        
+
         return pago;
     }
 
     static double calcularCambio(double total, double pago) {
         return pago - total;
     }
-
 
      static void mostrarPago(String metodoDePago, double pago, double total) {
         if (metodoDePago.equals("Efectivo")) {
@@ -616,6 +611,31 @@ public class Main {
         print("=========================================");
         print("   ¡Gracias por su compra en Cinthia's!  ");
         print("=========================================");
+        guardarOrden(
+                nombreCliente,
+                tipoPedido,
+                fecha,
+                diaSemana,
+                total,
+                descuento,
+                elegirMetodoPago,
+                pago
+            );
+    }
+
+    static void guardarOrden(
+            String nombreCliente,
+            String tipoPedido,
+            int[] fecha,
+            String diaSemana,
+            double total,
+            double descuento,
+            String metodoPago,
+            double pago
+        ) {
+            String[] datos = { nombreCliente, tipoPedido, Arrays.toString(fecha), diaSemana, Double.toString(total),
+                    Double.toString(descuento), metodoPago, Double.toString(pago) };
+            crearLinea(datos, "ordenes.csv");
     }
 
     static void print(String texto) {
@@ -624,5 +644,84 @@ public class Main {
 
     static double convertirDouble(String string){ 
         return Double.parseDouble(string);
+    }
+
+    static void crearLinea(String[] datos, String archivo) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(archivo, true))) {
+            String linea = "";
+            for (int i = 0; i < datos.length; i++) {
+                linea = linea + datos[i].concat(",");
+            }
+            pw.println(linea);
+        } catch (IOException e) {
+            print("No se pudo crear el archivo: " + e.getMessage());
+        }
+    }
+
+    static String buscarID(int buscar, String archivo){
+        String linea = "";
+        int indice = 0;
+        int id = 0;
+        do {
+            linea = leerLinea(indice++, archivo);
+            try {
+                String[] partes = linea.split(",");
+                id = Integer.parseInt(partes[0]);
+            } catch (NullPointerException e) {
+                linea = "";
+            } catch (NumberFormatException e) {
+                linea = "";
+            }
+            if (indice < 0 || indice > calcNumLineas(archivo)) {
+                break;
+            }
+        } while (id != buscar);
+        return linea;
+    }
+
+    static String leerLinea(int linea, String archivo){
+        BufferedReader br = null;
+        int contador = 0;
+        String lineaActual = "";
+        try {
+            br = new BufferedReader(new FileReader(archivo));
+            while ((lineaActual = br.readLine()) != null) {
+                contador ++;
+                if (contador == linea) break;
+            }
+        } catch (IOException e) {
+            print("Error al leer la linea: " + e.getMessage());
+            print(Integer.toString(contador));
+        } finally{
+            cerrar(br);
+        }
+        return lineaActual;
+    }
+
+    static int calcNumLineas(String archivo){
+        int contador = 1;
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new FileReader(archivo));
+            while (br.readLine() != null) {
+                contador ++;
+            }
+        } catch (IOException e) {
+            print("Error al calcular numero de lineas: " + e.getMessage());
+            print(Integer.toString(contador));
+        } finally {
+            cerrar(br);
+        }
+        return contador;
+    }
+
+    static void cerrar(BufferedReader br){
+        try {
+            if (br != null) {
+                br.close();
+            }
+        } catch (IOException e) {
+            print("No se pudo cerrar el archivo");
+        }
     }
 }
