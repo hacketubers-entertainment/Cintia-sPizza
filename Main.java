@@ -3,7 +3,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -339,6 +338,8 @@ public class Main {
                 return 0.0;
         }
     }
+
+    
 
     static void mostrarSubmenuDiaSemana() {
         print("Dia de la semana: ");
@@ -799,11 +800,18 @@ public class Main {
                 tipoPedido,
                 fecha,
                 diaSemana,
-                total,
+                total,  
                 descuento,
                 elegirMetodoPago,
-                pago);
+                pago
+            ); guardarPizzas(pizzas);
+                guardarBebidas(bebidas);
+                guardarComplementos(complemento);
+
+
     }
+
+    //Guardar Ordenes---------------------------------------------------------------
 
     static void guardarOrden(
             String nombreCliente,
@@ -828,6 +836,28 @@ public class Main {
         crearLinea(datos, "ordenes.csv");
     }
 
+    static void guardarBebidas(String[][] bebidas) {
+        for (int i = 0; i < bebidas.length; i++) {
+            String[] datos = bebidas[i];
+            crearLinea(datos, "bebidas.csv");
+        }
+    }
+
+    static void guardarComplementos(String[][] complementos) {
+        for (int i = 0; i < complementos.length; i++) {
+            String[] datos = complementos[i];
+            crearLinea(datos, "complementos.csv");
+        }
+    }
+
+    static void guardarPizzas(String[][] pizzas) {
+         
+        for (int i = 0; i < pizzas.length; i++) {
+            String[] datos = pizzas[i];
+            crearLinea(datos, "pizzas.csv");
+        }
+    }
+    
     static void print(String texto) {
         System.out.println(texto);
     }
