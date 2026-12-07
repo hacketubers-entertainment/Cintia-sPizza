@@ -71,7 +71,46 @@ public class Main {
         print("===================================================");
         print("                 CINTIAS'S PIZZA              ");
         print("===================================================");
-        mostrarPromociones();
+        opcionesPrincipales();
+    }
+
+    static void opcionesPrincipales(){
+        print("Selecciona una opcion: ");
+        print("[R] Registrar pedido");
+        print("[H] Historial de pedidos");
+        print("[P] Promociones y descuentos");
+        String opcion = sc.nextLine();
+        switch (opcion.toUpperCase()) {
+            case "H":
+                mostrarListaPedidos();
+                break;
+            case "P":
+                mostrarPromociones();
+                break;
+            default:
+                break;
+        }
+    }
+
+    static void mostrarListaPedidos(){
+        int i = 1;
+        String archivo = "ordenes.csv";
+        print("Selecciona una opcion: ");
+        while (i <= calcNumLineas(archivo)) {
+            String lineaActual = select(i, archivo);
+            String[] partes = dividirString(lineaActual);
+            try {
+                print(
+                    "[" + partes[0] + "]" +
+                    " cliente: " + partes[1] +
+                    " | fecha: " + partes[6] + " " + partes[3] + "/" + partes[4] + "/" + partes[5] +
+                    " | total: " + partes[7]
+                );
+            } catch (ArrayIndexOutOfBoundsException e) {
+            }
+            i++;
+        }
+        opcionesPrincipales();
     }
 
     static void mostrarPromociones(){
@@ -81,7 +120,8 @@ public class Main {
         print(promocion("Lunes"));
         print(promocion("Miercoles"));
         print(promocion("Sabado"));
-        print("");
+        print("===================================================");
+        opcionesPrincipales();
     }
 
     static String registrarCliente(){
@@ -605,9 +645,9 @@ public class Main {
         print("SUBTOTAL:                         $" + subtotal);
         print("DESCUENTO APLICADO                -$" + descuento);
         print("IVA (16%)                          $" + (total - subtotal));
-        print("");
+        print( " ");
         print("TOTAL A PAGAR:                    $" + total);
-        print("");
+        print(" ");
         mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
         print("   ¡Gracias por su compra en Cinthia's!  ");
@@ -634,8 +674,17 @@ public class Main {
             String metodoPago,
             double pago
         ) {
-            String[] datos = { nombreCliente, tipoPedido, Arrays.toString(fecha), diaSemana, Double.toString(total),
-                    Double.toString(descuento), metodoPago, Double.toString(pago) };
+            String[] datos = { 
+                nombreCliente, 
+                tipoPedido, 
+                Integer.toString(fecha[0]), 
+                Integer.toString(fecha[1]), 
+                Integer.toString(fecha[2]), 
+                diaSemana, Double.toString(total),
+                Double.toString(descuento), 
+                metodoPago, 
+                Double.toString(pago) 
+            };
             crearLinea(datos, "ordenes.csv");
     }
 
@@ -690,7 +739,6 @@ public class Main {
         try {
                 partes = string.split(",");
             } catch (NullPointerException e) {
-                string = "";
                 throw new IllegalArgumentException("No se encontraron datos");
             }
         return partes;
@@ -738,6 +786,7 @@ public class Main {
         } finally{
             cerrar(br);
         }
+        lineaActual = (lineaActual == null) ? "" : lineaActual;
         return lineaActual;
     }
 
