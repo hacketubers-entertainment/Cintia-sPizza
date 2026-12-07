@@ -36,12 +36,11 @@ public class Main {
         String[][] complementos = pedirComplementos(cantidadComplementos);
         double subtotalComplementos = calcularSubtotalComplementos(complementos);
 
-
         double factorDescuento = calcularDescuento(diaSemana);
         double descuento = subtotalPizzas * (1 - factorDescuento);
         subtotal = (subtotalPizzas * factorDescuento) + subtotalBebidas + subtotalComplementos;
         double total = calcularTotal();
-        
+
         String metodoPago = elegirMetodoPago();
         double pago = realizarPago(total, metodoPago);
 
@@ -64,7 +63,7 @@ public class Main {
                 total,
                 descuento,
                 metodoPago,
-                pago); 
+                pago);
 
         sc.close();
     }
@@ -76,7 +75,7 @@ public class Main {
         opcionesPrincipales();
     }
 
-    static void opcionesPrincipales(){
+    static void opcionesPrincipales() {
         print("Selecciona una opcion: ");
         print("[R] Registrar pedido");
         print("[H] Historial de pedidos");
@@ -94,7 +93,7 @@ public class Main {
         }
     }
 
-    static void mostrarListaPedidos(){
+    static void mostrarListaPedidos() {
         int i = 1;
         String archivo = "ordenes.csv";
         print("Selecciona una opcion: ");
@@ -103,11 +102,10 @@ public class Main {
             String[] partes = dividirString(lineaActual);
             try {
                 print(
-                    "[" + partes[0] + "]" +
-                    " cliente: " + partes[1] +
-                    " | fecha: " + partes[6] + " " + partes[3] + "/" + partes[4] + "/" + partes[5] +
-                    " | total: " + partes[7]
-                );
+                        "[" + partes[0] + "]" +
+                                " cliente: " + partes[1] +
+                                " | fecha: " + partes[6] + " " + partes[3] + "/" + partes[4] + "/" + partes[5] +
+                                " | total: " + partes[7]);
             } catch (ArrayIndexOutOfBoundsException e) {
             }
             i++;
@@ -115,7 +113,7 @@ public class Main {
         opcionesPrincipales();
     }
 
-    static void mostrarPromociones(){
+    static void mostrarPromociones() {
         print("===================================================");
         print("              PROMOCIONES Y DESCUENTOS           ");
         print("===================================================");
@@ -126,7 +124,7 @@ public class Main {
         opcionesPrincipales();
     }
 
-    static String registrarCliente(){
+    static String registrarCliente() {
         String nombreCliente = "";
         while (nombreCliente.length() < 3) {
             print("Ingresa el nombre del cliente: ");
@@ -156,20 +154,21 @@ public class Main {
         return "tipoPedido";
     }
 
+    static int solicitarCantidadPizzas() {
+        print("Cuantas pizzas quieres");
+        int cantidad = sc.nextInt();
+        sc.nextLine();  
+        return cantidad;
+    }
+
     static int cantidadPizzas() {
-        int cantidad;
-        boolean invalido;
-        do {
-            invalido = false;
-            print("Cuantas pizzas quieres");
+        int cantidad = solicitarCantidadPizzas();
+
+        while (cantidad < 1) {
+            print("Error: Selecione una cantidad valida");
             cantidad = sc.nextInt();
             sc.nextLine();
-            if (cantidad < 1) {
-                print("Opcion invalida, intenta de nuevo");
-                invalido = true;
-            }
-        } while (invalido);
-
+        }
         return cantidad;
     }
 
@@ -178,7 +177,20 @@ public class Main {
         return precioUnaPizza * cantidadpizza;
     }
 
+    static String[][] pedirPizzas(int cantidad) {
+    String[][] pizzas = new String[cantidad][4];
 
+    for (int i = 0; i < cantidad; i++) {
+        print("--- Pizza " + (i + 1) + " de " + cantidad + " ---");
+
+        pizzas[i][0] = elegirPizza();
+        pizzas[i][1] = tamanioPizza();
+        pizzas[i][2] = especialidad();
+        double precio = obtenerPreciotamanio(pizzas[i][1]) + obtenerPrecioEspecialidad(pizzas[i][2]);
+        pizzas[i][3] = String.valueOf(precio);
+    }
+    return pizzas;
+}
 
     static void mostrarMenuPizzas() {
         print("Elije el numero de la pizza: ");
@@ -267,38 +279,38 @@ public class Main {
         }
     }
 
-static void mostrarMenuEspecialidades() {
-    print("Selecciona la especialidad: ");
-    print("1. Orilla rellena de queso ($30)");
-    print("2. Extra queso ($25)");
-    print("3. Sin especialidad ($0)");
-}
-
-static String obtenerNombreEspecialidad(int opcion) {
-    switch (opcion) {
-        case 1:
-            return "Orilla rellena de queso";
-        case 2:
-            return "Extra queso";
-        case 3:
-            return "Sin especialidad";
-        default:
-            return "";
+    static void mostrarMenuEspecialidades() {
+        print("Selecciona la especialidad: ");
+        print("1. Orilla rellena de queso ($30)");
+        print("2. Extra queso ($25)");
+        print("3. Sin especialidad ($0)");
     }
-}
 
-static String especialidad() {
-    while (true) {
-        mostrarMenuEspecialidades();
-        int opcion = sc.nextInt();
-        sc.nextLine();
-        String esp = obtenerNombreEspecialidad(opcion);
-        if (esp.equals("") == false) {
-            return esp;
+    static String obtenerNombreEspecialidad(int opcion) {
+        switch (opcion) {
+            case 1:
+                return "Orilla rellena de queso";
+            case 2:
+                return "Extra queso";
+            case 3:
+                return "Sin especialidad";
+            default:
+                return "";
         }
-        print("Opcion invalida, intenta de nuevo");
     }
-}
+
+    static String especialidad() {
+        while (true) {
+            mostrarMenuEspecialidades();
+            int opcion = sc.nextInt();
+            sc.nextLine();
+            String esp = obtenerNombreEspecialidad(opcion);
+            if (esp.equals("") == false) {
+                return esp;
+            }
+            print("Opcion invalida, intenta de nuevo");
+        }
+    }
 
     static double obtenerPrecioEspecialidad(String esp) {
         switch (esp) {
@@ -311,7 +323,7 @@ static String especialidad() {
         }
     }
 
-    static void mostrarSubmenuDiaSemana(){
+    static void mostrarSubmenuDiaSemana() {
         print("Dia de la semana: ");
         print("[1]: Lunes");
         print("[2]: Martes");
@@ -323,9 +335,9 @@ static String especialidad() {
         print("Ingrese el dia de la semana de 1-7");
     }
 
-    static int[] fecha(){
-        int[] fecha = {0, 0, 0};
-        for(int i = 0; i < 3; i++){
+    static int[] fecha() {
+        int[] fecha = { 0, 0, 0 };
+        for (int i = 0; i < 3; i++) {
             switch (i) {
                 case 0:
                     print("Escribe el numero de dia DD/: ");
@@ -395,19 +407,19 @@ static String especialidad() {
 
     static void mostrarDetalleBebidas(String[][] bebidas) {
 
-        for (int i = 0; i < bebidas.length; i++) { 
+        for (int i = 0; i < bebidas.length; i++) {
             System.out.print("          ");
             String descripcion = "";
-            
+
             for (int j = 0; j < bebidas[i].length; j++) {
                 if (j == 2) {
                     System.out.printf("%-24s$%.2f%n", descripcion, convertirDouble(bebidas[i][j]));
                 } else {
-                descripcion += bebidas[i][j] + "  ";
+                    descripcion += bebidas[i][j] + "  ";
                 }
             }
         }
-    }           
+    }
 
     static double calcularSubtotalBebidas(String[][] bebidas) {
         double total = 0.0;
@@ -500,7 +512,7 @@ static String especialidad() {
                 case "G":
                     return "Grande";
                 default:
-                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");           
+                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
             }
         } while (true);
     }
@@ -536,22 +548,21 @@ static String especialidad() {
     // SWITCH
     static String obtenerComplemento() {
         do {
-        mostrarSubMenuComplemento();
-        String elegirComplemento = sc.nextLine();
-        switch (elegirComplemento.toUpperCase()) {
-            case "S":
-                 return "Salsas";
-            case "P":
-                 return "Pan con ajo";
-            case "F":
-                return "Papas a la francesa";
-            default:
-                print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
+            mostrarSubMenuComplemento();
+            String elegirComplemento = sc.nextLine();
+            switch (elegirComplemento.toUpperCase()) {
+                case "S":
+                    return "Salsas";
+                case "P":
+                    return "Pan con ajo";
+                case "F":
+                    return "Papas a la francesa";
+                default:
+                    print("Seleccionaste una opcion invalida. Intentalo de nuevo: ");
             }
         } while (true);
     }
 
-    
     static double obtenerPrecioComplemento(String complemento) {
         switch (complemento) {
             case "Salsas":
@@ -578,8 +589,8 @@ static String especialidad() {
         for (int i = 0; i < cantidad; i++) {
             print("--- Complemento " + (i + 1) + " de " + cantidad + " ---");
 
-            complemento[i][0] = obtenerComplemento();                    
-            complemento[i][1] = String.valueOf(obtenerPrecioComplemento(complemento[i][0]));   
+            complemento[i][0] = obtenerComplemento();
+            complemento[i][1] = String.valueOf(obtenerPrecioComplemento(complemento[i][0]));
         }
 
         return complemento;
@@ -617,8 +628,8 @@ static String especialidad() {
                     System.out.printf("%-24s", complementos[i][j]);
                 }
             }
-        }    
-    }    
+        }
+    }
 
     static void mostrarComplementos(int cantidad, String[][] complementos) {
         if (cantidad > 0) {
@@ -638,7 +649,7 @@ static String especialidad() {
                 case "T":
                     return "Tarjeta";
                 default:
-                    print("Seleccionaste un metodo de pago invalido. Intentalo de nuevo ");        
+                    print("Seleccionaste un metodo de pago invalido. Intentalo de nuevo ");
             }
         }
     }
@@ -669,7 +680,7 @@ static String especialidad() {
         return descuento;
     }
 
-    static String promocion(String dia){
+    static String promocion(String dia) {
         String promocion = "";
         switch (dia) {
             case "Lunes":
@@ -678,7 +689,8 @@ static String especialidad() {
             case "Miercoles":
                 promocion = "Combo Miercoles: 50% de Descuento en Pizzas";
                 break;
-            case "Sabado": case "Domingo":
+            case "Sabado":
+            case "Domingo":
                 promocion = "Combo Sabado y Domingo: 10% de Descuento en Pizzas";
                 break;
             default:
@@ -692,11 +704,12 @@ static String especialidad() {
         double iva = subtotal * 0.16;
         return subtotal + iva;
     }
-    
+
     static double realizarPago(double total, String metodoPago) {
         double pago = 0.0;
-        if (metodoPago.equals("Tarjeta")) return pago;
-        
+        if (metodoPago.equals("Tarjeta"))
+            return pago;
+
         do {
             print("El cliente paga con: ");
             pago = sc.nextDouble();
@@ -712,7 +725,7 @@ static String especialidad() {
         return pago - total;
     }
 
-     static void mostrarPago(String metodoDePago, double pago, double total) {
+    static void mostrarPago(String metodoDePago, double pago, double total) {
         if (metodoDePago.equals("Efectivo")) {
             System.out.printf("PAGO EN EFECTIVO:                 $%.2f%n", pago);
             System.out.printf("CAMBIO:                           $%.2f%n", calcularCambio(total, pago));
@@ -742,25 +755,26 @@ static String especialidad() {
             String elegirMetodoPago,
             double pago) {
 
-/*             String metodopago = "";
-
-            if (elegirMetodoPago.equals("Efectivo")) {
-            metodopago = "Pagó con: Efectivo:           $500.00 \n"
-             + "Cambio:                       $296.59";
-        } else {
-            metodopago ="Pagó con Tarjeta:             $203.41";
-        }
-
-            String recibo = "===============\n"
-                + "cinthias pizza\n"
-                + "ticket de compra\n"
-                + "---------------\n"
-                + "cliente " + nombreCliente
-                + metodopago;
-
-            print (recibo);
-            return recibo; */
-
+        /*
+         * String metodopago = "";
+         * 
+         * if (elegirMetodoPago.equals("Efectivo")) {
+         * metodopago = "Pagó con: Efectivo:           $500.00 \n"
+         * + "Cambio:                       $296.59";
+         * } else {
+         * metodopago ="Pagó con Tarjeta:             $203.41";
+         * }
+         * 
+         * String recibo = "===============\n"
+         * + "cinthias pizza\n"
+         * + "ticket de compra\n"
+         * + "---------------\n"
+         * + "cliente " + nombreCliente
+         * + metodopago;
+         * 
+         * print (recibo);
+         * return recibo;
+         */
 
         print("=========================================");
         print("             CINTHIA'S PIZZA             ");
@@ -773,16 +787,17 @@ static String especialidad() {
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
-        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "      $" + (precioTamanioPizza + precioEsp) * cantidadpizza);
+        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "      $"
+                + (precioTamanioPizza + precioEsp) * cantidadpizza);
         print("" + cantidadBebida + "    " + "  Refresco(s)");
         mostrarDetalleBebidas(bebidas);
-        mostrarComplementos(cantidadComplementos, complemento); 
+        mostrarComplementos(cantidadComplementos, complemento);
         print("=========================================");
         System.out.printf("SUBTOTAL:                         $%.2f%n", subtotal);
         System.out.printf("DESCUENTO APLICADO               -$%.2f%n", descuento);
         System.out.printf("IVA (16%%)                        $%.2f%n", total - subtotal);
         print("");
-       System.out.printf("TOTAL A PAGAR:                     $%.2f%n", total);
+        System.out.printf("TOTAL A PAGAR:                     $%.2f%n", total);
         print("");
         mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
@@ -796,8 +811,7 @@ static String especialidad() {
                 total,
                 descuento,
                 elegirMetodoPago,
-                pago
-            );
+                pago);
     }
 
     static void guardarOrden(
@@ -808,27 +822,26 @@ static String especialidad() {
             double total,
             double descuento,
             String metodoPago,
-            double pago
-        ) {
-            String[] datos = { 
-                nombreCliente, 
-                tipoPedido, 
-                Integer.toString(fecha[0]), 
-                Integer.toString(fecha[1]), 
-                Integer.toString(fecha[2]), 
+            double pago) {
+        String[] datos = {
+                nombreCliente,
+                tipoPedido,
+                Integer.toString(fecha[0]),
+                Integer.toString(fecha[1]),
+                Integer.toString(fecha[2]),
                 diaSemana, Double.toString(total),
-                Double.toString(descuento), 
-                metodoPago, 
-                Double.toString(pago) 
-            };
-            crearLinea(datos, "ordenes.csv");
+                Double.toString(descuento),
+                metodoPago,
+                Double.toString(pago)
+        };
+        crearLinea(datos, "ordenes.csv");
     }
 
     static void print(String texto) {
         System.out.println(texto);
     }
 
-    static double convertirDouble(String string){ 
+    static double convertirDouble(String string) {
         return Double.parseDouble(string);
     }
 
@@ -849,7 +862,7 @@ static String especialidad() {
         }
     }
 
-    static String select(int buscar, String archivo){
+    static String select(int buscar, String archivo) {
         String linea = "";
         int indice = 0;
         int id = 0;
@@ -870,17 +883,17 @@ static String especialidad() {
         return linea;
     }
 
-    static String[] dividirString(String string){
+    static String[] dividirString(String string) {
         String[] partes = null;
         try {
-                partes = string.split(",");
-            } catch (NullPointerException e) {
-                throw new IllegalArgumentException("No se encontraron datos");
-            }
+            partes = string.split(",");
+        } catch (NullPointerException e) {
+            throw new IllegalArgumentException("No se encontraron datos");
+        }
         return partes;
     }
 
-    static int buscarID(int buscar, String archivo){
+    static int buscarID(int buscar, String archivo) {
         BufferedReader br = null;
         String lineaActual = "";
         int id = -1;
@@ -888,51 +901,52 @@ static String especialidad() {
             br = new BufferedReader(new FileReader(archivo));
             while ((lineaActual = br.readLine()) != null) {
                 String[] partes = dividirString(lineaActual);
-                try{
-                    int idActual = Integer.parseInt(partes[0]); 
-                    if (idActual == buscar){
+                try {
+                    int idActual = Integer.parseInt(partes[0]);
+                    if (idActual == buscar) {
                         id = idActual;
                         break;
-                    }   
+                    }
                 } catch (NumberFormatException e) {
                     print("Error al dormatear id");
-                }  
+                }
             }
         } catch (IOException e) {
             print("Error al leer la linea: " + e.getMessage());
-        } finally{
+        } finally {
             cerrar(br);
         }
         return id;
     }
 
-    static String leerLinea(int linea, String archivo){
+    static String leerLinea(int linea, String archivo) {
         BufferedReader br = null;
         int contador = 0;
         String lineaActual = "";
         try {
             br = new BufferedReader(new FileReader(archivo));
             while ((lineaActual = br.readLine()) != null) {
-                contador ++;
-                if (contador == linea) break;
+                contador++;
+                if (contador == linea)
+                    break;
             }
         } catch (IOException e) {
             print("Error al leer la linea: " + e.getMessage());
             print(Integer.toString(contador));
-        } finally{
+        } finally {
             cerrar(br);
         }
         lineaActual = (lineaActual == null) ? "" : lineaActual;
         return lineaActual;
     }
 
-    static int calcNumLineas(String archivo){
+    static int calcNumLineas(String archivo) {
         int contador = 1;
         BufferedReader br = null;
         try {
             br = new BufferedReader(new FileReader(archivo));
             while (br.readLine() != null) {
-                contador ++;
+                contador++;
             }
         } catch (IOException e) {
             print("Error al calcular numero de lineas: " + e.getMessage());
@@ -943,7 +957,7 @@ static String especialidad() {
         return contador;
     }
 
-    static void cerrar(BufferedReader br){
+    static void cerrar(BufferedReader br) {
         try {
             if (br != null) {
                 br.close();
