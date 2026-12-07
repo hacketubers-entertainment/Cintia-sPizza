@@ -1,3 +1,4 @@
 *.class
+*.csv
 launch.json
 test.java

@@ -73,16 +73,57 @@ public class Main {
         print("===================================================");
         print("                 CINTIAS'S PIZZA              ");
         print("===================================================");
-        mostrarPromociones();
+        opcionesPrincipales();
+    }
+
+    static void opcionesPrincipales(){
+        print("Selecciona una opcion: ");
+        print("[R] Registrar pedido");
+        print("[H] Historial de pedidos");
+        print("[P] Promociones y descuentos");
+        String opcion = sc.nextLine();
+        switch (opcion.toUpperCase()) {
+            case "H":
+                mostrarListaPedidos();
+                break;
+            case "P":
+                mostrarPromociones();
+                break;
+            default:
+                break;
+        }
+    }
+
+    static void mostrarListaPedidos(){
+        int i = 1;
+        String archivo = "ordenes.csv";
+        print("Selecciona una opcion: ");
+        while (i <= calcNumLineas(archivo)) {
+            String lineaActual = select(i, archivo);
+            String[] partes = dividirString(lineaActual);
+            try {
+                print(
+                    "[" + partes[0] + "]" +
+                    " cliente: " + partes[1] +
+                    " | fecha: " + partes[6] + " " + partes[3] + "/" + partes[4] + "/" + partes[5] +
+                    " | total: " + partes[7]
+                );
+            } catch (ArrayIndexOutOfBoundsException e) {
+            }
+            i++;
+        }
+        opcionesPrincipales();
     }
 
     static void mostrarPromociones(){
+        print("===================================================");
         print("              PROMOCIONES Y DESCUENTOS           ");
         print("===================================================");
         print(promocion("Lunes"));
         print(promocion("Miercoles"));
         print(promocion("Sabado"));
-        print("");
+        print("===================================================");
+        opcionesPrincipales();
     }
 
     static String registrarCliente(){
@@ -769,8 +810,17 @@ static String especialidad() {
             String metodoPago,
             double pago
         ) {
-            String[] datos = { nombreCliente, tipoPedido, Arrays.toString(fecha), diaSemana, Double.toString(total),
-                    Double.toString(descuento), metodoPago, Double.toString(pago) };
+            String[] datos = { 
+                nombreCliente, 
+                tipoPedido, 
+                Integer.toString(fecha[0]), 
+                Integer.toString(fecha[1]), 
+                Integer.toString(fecha[2]), 
+                diaSemana, Double.toString(total),
+                Double.toString(descuento), 
+                metodoPago, 
+                Double.toString(pago) 
+            };
             crearLinea(datos, "ordenes.csv");
     }
 
@@ -784,7 +834,12 @@ static String especialidad() {
 
     static void crearLinea(String[] datos, String archivo) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(archivo, true))) {
-            String linea = "";
+            int ultimaLinea = calcNumLineas(archivo);
+            int id = ultimaLinea;
+            do {
+                id++;
+            } while (id == buscarID(id, archivo));
+            String linea = id + ",";
             for (int i = 0; i < datos.length; i++) {
                 linea = linea + datos[i].concat(",");
             }
@@ -794,18 +849,18 @@ static String especialidad() {
         }
     }
 
-    static String buscarID(int buscar, String archivo){
+    static String select(int buscar, String archivo){
         String linea = "";
         int indice = 0;
         int id = 0;
         do {
             linea = leerLinea(indice++, archivo);
             try {
-                String[] partes = linea.split(",");
+                String[] partes = dividirString(linea);
                 id = Integer.parseInt(partes[0]);
-            } catch (NullPointerException e) {
-                linea = "";
             } catch (NumberFormatException e) {
+                linea = "";
+            } catch (IllegalArgumentException e) {
                 linea = "";
             }
             if (indice < 0 || indice > calcNumLineas(archivo)) {
@@ -813,6 +868,42 @@ static String especialidad() {
             }
         } while (id != buscar);
         return linea;
+    }
+
+    static String[] dividirString(String string){
+        String[] partes = null;
+        try {
+                partes = string.split(",");
+            } catch (NullPointerException e) {
+                throw new IllegalArgumentException("No se encontraron datos");
+            }
+        return partes;
+    }
+
+    static int buscarID(int buscar, String archivo){
+        BufferedReader br = null;
+        String lineaActual = "";
+        int id = -1;
+        try {
+            br = new BufferedReader(new FileReader(archivo));
+            while ((lineaActual = br.readLine()) != null) {
+                String[] partes = dividirString(lineaActual);
+                try{
+                    int idActual = Integer.parseInt(partes[0]); 
+                    if (idActual == buscar){
+                        id = idActual;
+                        break;
+                    }   
+                } catch (NumberFormatException e) {
+                    print("Error al dormatear id");
+                }  
+            }
+        } catch (IOException e) {
+            print("Error al leer la linea: " + e.getMessage());
+        } finally{
+            cerrar(br);
+        }
+        return id;
     }
 
     static String leerLinea(int linea, String archivo){
@@ -831,6 +922,7 @@ static String especialidad() {
         } finally{
             cerrar(br);
         }
+        lineaActual = (lineaActual == null) ? "" : lineaActual;
         return lineaActual;
     }
 
