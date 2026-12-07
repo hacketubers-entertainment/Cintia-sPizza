@@ -3,7 +3,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -802,6 +801,9 @@ public class Main {
                 descuento,
                 elegirMetodoPago,
                 pago);
+                guardarBebidas(bebidas);
+                guardarComplementos(complemento);
+
     }
 
     static void guardarOrden(
@@ -825,6 +827,20 @@ public class Main {
                 Double.toString(pago)
         };
         crearLinea(datos, "ordenes.csv");
+    }
+
+    static void guardarBebidas(String[][] bebidas) {
+        for (int i = 0; i < bebidas.length; i++) {
+            String[] datos = bebidas[i];
+            crearLinea(datos, "bebidas.csv");
+        }
+    }
+
+    static void guardarComplementos(String[][] complementos) {
+        for (int i = 0; i < complementos.length; i++) {
+            String[] datos = complementos[i];
+            crearLinea(datos, "complementos.csv");
+        }
     }
 
     static void print(String texto) {
