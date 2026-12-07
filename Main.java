@@ -18,12 +18,8 @@ public class Main {
 
         int cantidadPizza = cantidadPizzas();
 
-        String pizza = elegirPizza();
-        String tamaniopizza = tamanioPizza();
-        String especi = especialidad();
-        double precioTamanioPizza = obtenerPreciotamanio(tamaniopizza);
-        double precioEsp = obtenerPrecioEspecialidad(especi);
-        double subtotalPizzas = SubtotalPizzas(precioTamanioPizza, precioEsp, cantidadPizza);
+        String[][] pizzas = pedirPizzas(cantidadPizza);
+        double subtotalPizzas = SubtotalPizzas(pizzas);
 
         int cantidadBebidas = cantidadBebidas();
         String[][] bebidas = pedirBebidas(cantidadBebidas);
@@ -47,12 +43,12 @@ public class Main {
         mostrarTicket(
                 nombreCliente,
                 tipoPedido,
-                pizza,
+                pizzas,
                 cantidadPizza,
-                tamaniopizza,
-                especi,
-                precioTamanioPizza,
-                precioEsp,
+                //tamaniopizza,
+                //especi,
+                //precioTamanioPizza,
+                //precioEsp,
                 cantidadBebidas,
                 bebidas,
                 cantidadComplementos,
@@ -172,9 +168,13 @@ public class Main {
         return cantidad;
     }
 
-    static double SubtotalPizzas(double precioTamanio, double precioEsp, int cantidadpizza) {
-        double precioUnaPizza = precioTamanio + precioEsp;
-        return precioUnaPizza * cantidadpizza;
+    static double SubtotalPizzas(String[][] pizzas) {
+        double total = 0.0;
+
+        for (int i = 0; i < pizzas.length; i++) {
+            total += convertirDouble(pizzas[i][3]);
+        }
+        return total;
     }
 
     static String[][] pedirPizzas(int cantidad) {
@@ -196,13 +196,12 @@ public class Main {
         double total = 0.0;
 
         for (int i = 0; i < pizzas.length; i++) {
-            total += convertirDouble(pizzas[i][3]);
+            total += convertirDouble(pizzas[i][4]);
         }
         return total;
     }
 
     static void mostrarDetallePizzas(String[][] pizzas) {
-
         for (int i = 0; i < pizzas.length; i++) {
             System.out.printf("     %-28s$%.2f%n", pizzas[i][0] + " " + pizzas[i][1], convertirDouble(pizzas[i][3]));
             print("       + " + pizzas[i][2]);
@@ -754,12 +753,8 @@ public class Main {
     static void mostrarTicket(
             String nombreCliente,
             String tipoPedido,
-            String pizza,
-            int cantidadpizza,
-            String tamaniopizza,
-            String especi,
-            double precioTamanioPizza,
-            double precioEsp,
+            String[][] pizzas,
+            int cantidadPizzas,
             int cantidadBebida,
             String[][] bebidas,
             int cantidadComplementos,
@@ -770,29 +765,7 @@ public class Main {
             double total,
             double descuento,
             String elegirMetodoPago,
-            double pago) {
-
-        /*
-         * String metodopago = "";
-         * 
-         * if (elegirMetodoPago.equals("Efectivo")) {
-         * metodopago = "Pagó con: Efectivo:           $500.00 \n"
-         * + "Cambio:                       $296.59";
-         * } else {
-         * metodopago ="Pagó con Tarjeta:             $203.41";
-         * }
-         * 
-         * String recibo = "===============\n"
-         * + "cinthias pizza\n"
-         * + "ticket de compra\n"
-         * + "---------------\n"
-         * + "cliente " + nombreCliente
-         * + metodopago;
-         * 
-         * print (recibo);
-         * return recibo;
-         */
-
+            double pago) {       
         print("=========================================");
         print("             CINTHIA'S PIZZA             ");
         print("            TICKET DE COMPRA             ");
@@ -804,8 +777,8 @@ public class Main {
         print("=========================================");
         print("CANT.  DESCRIPCIÓN               PRECIO");
         print("=========================================");
-        print("" + cantidadpizza + "     " + " " + pizza + " " + tamaniopizza + "      $"
-                + (precioTamanioPizza + precioEsp) * cantidadpizza);
+        print("" + cantidadPizzas + "    " + "  pizza(s)");
+        mostrarDetallePizzas(pizzas);
         print("" + cantidadBebida + "    " + "  Refresco(s)");
         mostrarDetalleBebidas(bebidas);
         mostrarComplementos(cantidadComplementos, complemento);
