@@ -670,10 +670,10 @@ public class Main {
 
      static void mostrarPago(String metodoDePago, double pago, double total) {
         if (metodoDePago.equals("Efectivo")) {
-            print("PAGO EN EFECTIVO:                 $" + pago);
-            print("CAMBIO:                           $" + calcularCambio(total, pago));
+            System.out.printf("PAGO EN EFECTIVO:                 $%.2f%n", pago);
+            System.out.printf("CAMBIO:                           $%.2f%n", calcularCambio(total, pago));
         } else {
-            print("PAGO CON TARJETA:                 $" + total);
+            System.out.printf("PAGO CON TARJETA:                 $%.2f%n", total);
         }
     }
 
@@ -714,9 +714,9 @@ public class Main {
         mostrarDetalleBebidas(bebidas);
         mostrarComplementos(cantidadComplementos, complemento); 
         print("=========================================");
-        print("SUBTOTAL:                         $" + subtotal);
-        print("DESCUENTO APLICADO                -$" + descuento);
-        print("IVA (16%)                          $" + (total - subtotal));
+        System.out.printf("SUBTOTAL:                         $%.2f%n", subtotal);
+        System.out.printf("DESCUENTO APLICADO               -$%.2f%n", descuento);
+        System.out.printf("IVA (16%%)                        $%.2f%n", total - subtotal);
         print("");
         print("TOTAL A PAGAR:                    $" + total);
         print("");
