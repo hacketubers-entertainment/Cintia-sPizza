@@ -339,6 +339,8 @@ public class Main {
         }
     }
 
+    
+
     static void mostrarSubmenuDiaSemana() {
         print("Dia de la semana: ");
         print("[1]: Lunes");
@@ -798,14 +800,18 @@ public class Main {
                 tipoPedido,
                 fecha,
                 diaSemana,
-                total,
+                total,  
                 descuento,
                 elegirMetodoPago,
-                pago);
+                pago
+            ); guardarPizzas(pizzas);
                 guardarBebidas(bebidas);
                 guardarComplementos(complemento);
 
+
     }
+
+    //Guardar Ordenes---------------------------------------------------------------
 
     static void guardarOrden(
             String nombreCliente,
@@ -844,6 +850,14 @@ public class Main {
         }
     }
 
+    static void guardarPizzas(String[][] pizzas) {
+         
+        for (int i = 0; i < pizzas.length; i++) {
+            String[] datos = pizzas[i];
+            crearLinea(datos, "pizzas.csv");
+        }
+    }
+    
     static void print(String texto) {
         System.out.println(texto);
     }
