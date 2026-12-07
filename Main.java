@@ -35,9 +35,9 @@ public class Main {
         double descuento = subtotalPizzas * (1 - factorDescuento);
         subtotal = (subtotalPizzas * factorDescuento) + subtotalBebidas + subtotalComplementos;
         double total = calcularTotal();
-
+        
         String metodoPago = elegirMetodoPago();
-        double pago = realizarPago(total);
+        double pago = realizarPago(total, metodoPago);
 
         mostrarTicket(
                 nombreCliente,
@@ -650,8 +650,10 @@ public class Main {
         return subtotal + iva;
     }
     
-    static double realizarPago(double total) {
+    static double realizarPago(double total, String metodoPago) {
         double pago = 0.0;
+        if (metodoPago.equals("Tarjeta")) return pago;
+        
         do {
             print("El cliente paga con: ");
             pago = sc.nextDouble();
@@ -718,7 +720,7 @@ public class Main {
         System.out.printf("DESCUENTO APLICADO               -$%.2f%n", descuento);
         System.out.printf("IVA (16%%)                        $%.2f%n", total - subtotal);
         print("");
-        print("TOTAL A PAGAR:                    $" + total);
+       System.out.printf("TOTAL A PAGAR:                     $%.2f%n", total);
         print("");
         mostrarPago(elegirMetodoPago, pago, total);
         print("=========================================");
