@@ -139,3 +139,43 @@
         Registrar el método de pago
         Generar el ticket o comprobante final
     FIN
+
+### Sistema de archivos
+
+IOException
+PrintWriter
+FileReader
+
+static void buscarInformacionTicket(int id){
+        String datos = select(id, "ordenes.txt");
+        String[] informacion = dividirString(datos);
+        datos = select(id, "pizzas.txt");
+        String[] pizzas = dividirString(datos);
+        datos = select(id, "bebidas.txt");
+        String[] bebidas = dividirString(datos);
+        datos = select(id, "complementos.txt");
+        String[] complementos = dividirString(datos);
+        
+        mostrarTicket(
+            null,
+            null, 
+            null, 
+            0, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            0, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null, 
+            null
+        );
+    }
